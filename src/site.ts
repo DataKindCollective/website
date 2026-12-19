@@ -8,7 +8,7 @@ export const site = {
   tagline: 'Students putting data, technology and AI to work for good.',
   mission:
     'DataKindCollective helps nonprofits run more effectively with data, technology and AI by pairing them with high school and college students, guided by industry mentors.',
-  contactEmail: import.meta.env.PUBLIC_CONTACT_EMAIL || 'hello@datakindcollective.org',
+  contactEmail: import.meta.env.PUBLIC_CONTACT_EMAIL || 'neelimagr17@gmail.com',
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
   nav: [
     { href: '/students/', label: 'Students' },
