@@ -4,20 +4,24 @@
   "type": "module",
   "version": "0.1.0",
   "description": "Public website for Data Kind Collective, a 501(c)(3) nonprofit.",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "lint:html": "html-validate \"dist/**/*.html\"",
     "check:links": "linkinator dist --recurse --skip \"^(?!http://localhost)\"",
-    "test": "npm run build && npm run lint:html && npm run check:links"
+    "test": "npm run build && npm run lint:html && npm run check:links",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "astro": "^7.5.2"
   },
   "devDependencies": {
     "html-validate": "^11.29.0",
-    "linkinator": "^8.1.0"
+    "linkinator": "^8.1.0",
+    "wrangler": "^4.176.0"
   }
 }

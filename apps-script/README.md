@@ -14,8 +14,8 @@ the organization's Google account.
    - Execute as: **Me**
    - Who has access: **Anyone**
 5. Click **Deploy**, approve the permissions, and copy the **Web app URL**.
-6. In the hosting dashboard (Cloudflare Pages → Settings → Environment variables), set
-   `PUBLIC_FORM_ENDPOINT` to that URL for Production and Preview, then redeploy.
+6. In Cloudflare (Workers & Pages → datakindcollective-website → Settings → Build → Variables and secrets),
+   add `PUBLIC_FORM_ENDPOINT` with that URL, then redeploy.
 
 Each form type gets its own tab (Students, Mentors, Nonprofits), created on the first submission.
 
