@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base>
+  <section class="hero">
+    <div class="container hero__inner">
+      <p class="hero__eyebrow">Nonprofit tech help, powered by students</p>
+      <h1>{site.tagline}</h1>
+      <p class="hero__lead">
+        We pair high school and college students, guided by industry mentors, with nonprofits in the
+        San Francisco Bay Area and beyond that need help with data, technology and AI.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--accent" href="/students/">Volunteer as a student</a>
+        <a class="btn btn--outline" href="/nonprofits/">Request help for your nonprofit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2>One collective, three ways to make an impact</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Nonprofits share a need</h3>
+          <p>Tell us where data or technology is slowing you down, from messy spreadsheets to reporting for funders to trying out AI tools.</p>
+          <a class="btn btn--outline" href="/nonprofits/">Request help</a>
+        </div>
+        <div class="card">
+          <h3>Students take it on</h3>
+          <p>Small teams of high school and college students scope the problem and build a practical solution, gaining real-world experience along the way.</p>
+          <a class="btn btn--outline" href="/students/">Join as a student</a>
+        </div>
+        <div class="card">
+          <h3>Mentors guide the work</h3>
+          <p>Professionals from industry coach each team, review the work and make sure what we deliver is reliable and easy to keep using.</p>
+          <a class="btn btn--outline" href="/mentors/">Become a mentor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <p class="eyebrow">What we help with</p>
+      <h2>Practical projects that free up time for the mission</h2>
+      <div class="grid">
+        <div class="card"><h3>Data cleanup and organization</h3><p>Turn scattered spreadsheets and donor or program records into one tidy, trustworthy source.</p></div>
+        <div class="card"><h3>Dashboards and impact reporting</h3><p>Show board members, funders and the community the difference you make, with clear charts that update themselves.</p></div>
+        <div class="card"><h3>Automation</h3><p>Cut down repetitive tasks like data entry, sign-up follow-ups and monthly reports.</p></div>
+        <div class="card"><h3>Responsible AI</h3><p>Find safe, low-cost ways to use AI tools for writing, research and service delivery, with guidance on privacy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container mission">
+      <p class="eyebrow">Our mission</p>
+      <p class="mission__text">{site.mission}</p>
+      <a href="/about/">Learn more about us</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--color-primary); color: var(--color-on-primary); padding-block: clamp(3.5rem, 10vw, 7rem); }
+  .hero__inner { max-width: var(--max-width); }
+  .hero h1 { max-width: 18ch; }
+  .hero__eyebrow { font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.9rem; color: var(--color-on-primary-muted); }
+  .hero__lead { font-size: 1.25rem; color: var(--color-on-primary-muted); max-width: 40rem; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .hero .btn--outline { color: var(--color-on-primary); }
+  .mission__text { font-family: var(--font-heading); font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.3; max-width: 52rem; }
+</style>

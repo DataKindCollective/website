@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SignupForm from '../components/SignupForm.astro';
+---
+<Base title="Volunteer as a student" description="High school and college students: use your data, tech and AI skills to help nonprofits, with guidance from industry mentors.">
+  <PageHero eyebrow="For students" title="Use your skills to help nonprofits do more">
+    <p>Whether you're in high school or college, you can work on real projects for real organizations, with an industry mentor in your corner.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container grid">
+      <div>
+        <h2>What you'll get</h2>
+        <ul class="list-check">
+          <li>Hands-on experience with real data and real stakeholders</li>
+          <li>Guidance and feedback from professionals working in tech</li>
+          <li>Projects you can talk about in applications and interviews</li>
+          <li>Teammates who care about using technology for good</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Who should apply</h2>
+        <ul class="list-check">
+          <li>High school and college students, any major</li>
+          <li>Beginners welcome: curiosity matters more than experience</li>
+          <li>Helpful skills: spreadsheets, Python, SQL, dashboards, web, AI tools, design or project management</li>
+          <li>Able to commit a few hours a week during a project</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="apply">
+    <div class="container">
+      <h2>Sign up as a student volunteer</h2>
+      <p>We'll get back to you about upcoming projects that match your interests.</p>
+      <SignupForm
+        formType="student"
+        submitLabel="Sign me up"
+        fields={[
+          { name: 'name', label: 'Full name', required: true, autocomplete: 'name' },
+          { name: 'email', label: 'Email', type: 'email', required: true, autocomplete: 'email' },
+          { name: 'school', label: 'School', required: true },
+          { name: 'level', label: 'Grade or year', type: 'select', required: true, options: ['High school: 9th', 'High school: 10th', 'High school: 11th', 'High school: 12th', 'College: 1st year', 'College: 2nd year', 'College: 3rd year', 'College: 4th year or above', 'Graduate student'] },
+          { name: 'skills', label: 'Skills and tools you know', type: 'textarea', hint: 'For example: Excel, Python, SQL, Tableau, web design, ChatGPT or Claude. It is fine to say you are just starting out.' },
+          { name: 'interests', label: 'Causes you care about', type: 'textarea', hint: 'For example: education, environment, food security, health, animals.' },
+          { name: 'hours', label: 'Hours per week you can give', type: 'select', required: true, options: ['1–2', '3–5', '6–10', '10+'] },
+          { name: 'guardianEmail', label: 'Parent or guardian email', type: 'email', hint: 'Required if you are under 18.' },
+        ]}
+      />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SignupForm from '../components/SignupForm.astro';
+---
+<Base title="Request help for your nonprofit" description="Nonprofits: get free help with data, technology and AI from mentored student teams.">
+  <PageHero eyebrow="For nonprofits" title="Get help with data, technology and AI">
+    <p>Tell us what's slowing you down. Our mentored student teams help nonprofits in the Bay Area and beyond work smarter, at no cost.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Tell us about your need</h3><p>Fill in the short form below. No technical knowledge needed.</p></li>
+        <li><h3>We scope it together</h3><p>We'll set up a call to understand the problem and agree on a realistic, useful project.</p></li>
+        <li><h3>A student team builds it</h3><p>Students do the work with a mentor's guidance and keep you updated along the way.</p></li>
+        <li><h3>You keep using it</h3><p>We hand over the solution with simple instructions so your team can keep it running.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="request">
+    <div class="container">
+      <h2>Request help</h2>
+      <SignupForm
+        formType="nonprofit"
+        submitLabel="Send request"
+        fields={[
+          { name: 'orgName', label: 'Organization name', required: true, autocomplete: 'organization' },
+          { name: 'website', label: 'Website', type: 'url', hint: 'Paste the full link, starting with https://' },
+          { name: 'contactName', label: 'Your name', required: true, autocomplete: 'name' },
+          { name: 'email', label: 'Email', type: 'email', required: true, autocomplete: 'email' },
+          { name: 'location', label: 'City and state', required: true },
+          { name: 'helpType', label: 'What kind of help do you need?', type: 'select', required: true, options: ['Organizing or cleaning data', 'Dashboards or impact reporting', 'Automating repetitive tasks', 'Using AI tools', 'Website or other technology', 'Not sure yet'] },
+          { name: 'description', label: 'Describe the problem', type: 'textarea', required: true, hint: 'What is hard today, and what would success look like?' },
+          { name: 'timeline', label: 'When do you hope to have this done?', type: 'select', options: ['Within 1 month', '1–3 months', '3–6 months', 'Flexible'] },
+        ]}
+      />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .steps li { counter-increment: step; position: relative; padding-top: 3.25rem; }
+  .steps li::before { content: counter(step); position: absolute; top: 0; left: 0; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); display: grid; place-items: center; font-weight: 700; font-family: var(--font-heading); }
+</style>
