@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SignupForm from '../components/SignupForm.astro';
+---
+<Base title="Become a mentor" description="Industry professionals: mentor student teams building data, technology and AI solutions for nonprofits.">
+  <PageHero eyebrow="For corporate mentors" title="Guide the next generation of tech-for-good builders">
+    <p>Share your experience with student teams as they solve real problems for nonprofits. A few hours a month makes a big difference.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container grid">
+      <div class="card">
+        <h3>What mentors do</h3>
+        <p>Help teams scope projects, review their approach, unblock technical problems and share how work gets done in industry.</p>
+      </div>
+      <div class="card">
+        <h3>Who we're looking for</h3>
+        <p>Professionals in data, analytics, engineering, AI, product, design or project management. Bay Area or remote.</p>
+      </div>
+      <div class="card">
+        <h3>For companies</h3>
+        <p>Looking for a volunteering program for your team? We'd love to partner. Mention it in the form below.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="apply">
+    <div class="container">
+      <h2>Sign up as a mentor</h2>
+      <SignupForm
+        formType="mentor"
+        submitLabel="Sign me up to mentor"
+        fields={[
+          { name: 'name', label: 'Full name', required: true, autocomplete: 'name' },
+          { name: 'email', label: 'Work or personal email', type: 'email', required: true, autocomplete: 'email' },
+          { name: 'company', label: 'Company', required: true, autocomplete: 'organization' },
+          { name: 'role', label: 'Job title', required: true, autocomplete: 'organization-title' },
+          { name: 'expertise', label: 'Areas of expertise', type: 'textarea', required: true, hint: 'For example: data engineering, BI dashboards, machine learning, product management.' },
+          { name: 'hours', label: 'Hours per month you can give', type: 'select', required: true, options: ['1–2', '3–5', '6–10', '10+'] },
+          { name: 'linkedin', label: 'LinkedIn profile', type: 'url', hint: 'Paste the full link, starting with https://' },
+          { name: 'companyProgram', label: 'Is your company interested in a team volunteering partnership?', type: 'select', options: ['Yes', 'Maybe', 'No', 'Not sure'] },
+        ]}
+      />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,92 @@
+---
+import { site } from '../site';
+
+export interface Field {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'url' | 'tel' | 'textarea' | 'select';
+  required?: boolean;
+  options?: string[];
+  hint?: string;
+  autocomplete?: string;
+}
+interface Props { formType: 'student' | 'mentor' | 'nonprofit'; fields: Field[]; submitLabel: string; id?: string }
+const { formType, fields, submitLabel, id = formType } = Astro.props;
+const enabled = Boolean(site.formEndpoint);
+---
+<form class="form" id={`${id}-form`} data-form-type={formType} data-endpoint={site.formEndpoint} novalidate>
+  <input type="hidden" name="formType" value={formType} />
+  <div class="visually-hidden" aria-hidden="true">
+    <label for={`${id}-website-hp`}>Leave this field empty</label>
+    <input id={`${id}-website-hp`} type="text" name="company_website_hp" tabindex="-1" autocomplete="off" />
+  </div>
+  {fields.map((f) => {
+    const fid = `${id}-${f.name}`;
+    return (
+      <div class="form__field">
+        <label for={fid}>{f.label}{f.required ? <span aria-hidden="true"> *</span> : <span class="form__optional"> (optional)</span>}</label>
+        {f.hint && <p class="form__hint" id={`${fid}-hint`}>{f.hint}</p>}
+        {f.type === 'textarea' ? (
+          <textarea id={fid} name={f.name} rows="4" required={f.required} aria-describedby={f.hint ? `${fid}-hint` : undefined}></textarea>
+        ) : f.type === 'select' ? (
+          <select id={fid} name={f.name} required={f.required} aria-describedby={f.hint ? `${fid}-hint` : undefined}>
+            <option value="">Choose one</option>
+            {f.options?.map((o) => <option value={o}>{o}</option>)}
+          </select>
+        ) : (
+          <input id={fid} name={f.name} type={f.type ?? 'text'} required={f.required} autocomplete={f.autocomplete} aria-describedby={f.hint ? `${fid}-hint` : undefined} />
+        )}
+      </div>
+    );
+  })}
+  <p class="form__status" role="status" aria-live="polite"></p>
+  {!enabled && (
+    <p class="form__notice">Online sign-up opens soon. Until then, email us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+  )}
+  <button class="btn btn--primary" type="submit">{submitLabel}</button>
+</form>
+
+<style>
+  .form { display: grid; gap: 1.1rem; max-width: 40rem; }
+  .form__field { display: grid; gap: 0.35rem; }
+  label { font-weight: 600; }
+  .form__optional { font-weight: 400; color: var(--color-text-muted); }
+  .form__hint { margin: 0; font-size: 0.9rem; color: var(--color-text-muted); }
+  input, textarea, select { font: inherit; padding: 0.7rem 0.85rem; border: 1px solid #8a8a8a; border-radius: 8px; min-height: 44px; background: #fff; color: var(--color-text); }
+  input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 1px; }
+  .form__status:empty { display: none; }
+  .form__status { margin: 0; font-weight: 600; color: #a1260d; }
+  .form__notice { margin: 0; padding: 1rem; background: var(--color-bg-soft); border-radius: 8px; }
+  .form button { justify-self: start; }
+</style>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-form-type]')) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const status = form.querySelector<HTMLElement>('.form__status');
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (!form.checkValidity()) {
+        if (status) status.textContent = 'Please fill in the required fields marked with *.';
+        form.querySelector<HTMLElement>(':invalid')?.focus();
+        return;
+      }
+      if (!form.dataset.endpoint) {
+        if (status) status.textContent = 'Online sign-up is not open yet. Please email us instead.';
+        return;
+      }
+      const data = new FormData(form);
+      if (data.get('company_website_hp')) return; // bot trap
+      data.append('submittedAt', new Date().toISOString());
+      if (button) { button.disabled = true; button.textContent = 'Sending…'; }
+      try {
+        // Google Apps Script web apps don't send CORS headers, so the response is opaque.
+        await fetch(form.dataset.endpoint!, { method: 'POST', mode: 'no-cors', body: data });
+        window.location.href = `/thanks/?type=${encodeURIComponent(form.dataset.formType!)}`;
+      } catch {
+        if (status) status.textContent = 'Something went wrong. Please try again, or email us instead.';
+        if (button) { button.disabled = false; button.textContent = 'Try again'; }
+      }
+    });
+  }
+</script>

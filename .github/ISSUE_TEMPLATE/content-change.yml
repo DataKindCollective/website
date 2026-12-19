@@ -1,0 +1,18 @@
+name: Content change
+description: Update text, images or links on the website
+labels: [content]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      placeholder: e.g. Students page
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Paste the current text and the new text, or describe the change.
+    validations:
+      required: true
