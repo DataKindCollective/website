@@ -12,7 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "lint:html": "html-validate \"dist/**/*.html\"",
-    "check:links": "linkinator dist --recurse --skip \"^(?!http://localhost)\"",
+    "check:links": "linkinator dist --recurse --check-fragments --skip \"^https?://(?!localhost|127\\\\.0\\\\.0\\\\.1)\"",
     "test": "npm run build && npm run lint:html && npm run check:links",
     "deploy": "npm run build && wrangler deploy"
   },
@@ -21,7 +21,6 @@
   },
   "devDependencies": {
     "html-validate": "^11.29.0",
-    "linkinator": "^8.1.0",
-    "wrangler": "^4.176.0"
+    "linkinator": "^8.1.0"
   }
 }
