@@ -7,7 +7,7 @@ data, technology and AI.
 ## Stack
 
 - [Astro](https://astro.build): static site, no server to maintain
-- Hosting: Cloudflare Pages (free), with a preview deployment for every pull request
+- Hosting: Cloudflare Workers static assets (free), configured in `wrangler.jsonc`, with a preview URL for every pull request
 - Forms: Google Apps Script → Google Sheets (see [`apps-script/`](./apps-script))
 - CI: GitHub Actions builds the site, validates HTML and accessibility rules, and checks links
 
@@ -32,9 +32,14 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for the branch and review workflow.
 
 ## Configuration
 
-Copy `.env.example` to `.env` for local development. In production these are set in Cloudflare Pages:
+Copy `.env.example` to `.env` for local development. In production these are set in Cloudflare (Worker → Settings → Build → Variables):
 
 | Variable | Purpose |
 | --- | --- |
 | `PUBLIC_FORM_ENDPOINT` | Google Apps Script web app URL that stores form submissions |
 | `PUBLIC_CONTACT_EMAIL` | Contact email shown on the site |
+
+## Deploying
+
+Cloudflare Workers Builds is connected to this repo: every merge to `main` deploys to production, and
+every other branch gets a preview URL. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
