@@ -3,7 +3,7 @@
 // brand's fluorescent violet running from the top right down to the tip, like data flowing into impact.
 // variant: 'dark' (black on white, default), 'light' (white on black) or 'on-violet' (white on violet, black trail).
 interface Props { variant?: 'dark' | 'light' | 'on-violet'; size?: number }
-const { variant = 'dark', size = 34 } = Astro.props;
+const { variant = 'dark', size = 38 } = Astro.props;
 const ink = variant === 'dark' ? '#111111' : '#ffffff';
 const accent = variant === 'dark' ? '#9d00ff' : variant === 'light' ? '#c77dff' : '#111111';
 ---
@@ -42,5 +42,5 @@ const accent = variant === 'dark' ? '#9d00ff' : variant === 'light' ? '#c77dff' 
 
 <style>
   .logo { display: inline-flex; align-items: center; gap: 0.55rem; }
-  .logo__text { font-family: var(--font-heading); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.01em; }
+  .logo__text { font-family: var(--font-heading); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.01em; }
 </style>

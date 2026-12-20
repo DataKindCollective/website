@@ -21,17 +21,18 @@
   --font-body: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif;
 
   /* Type scale: one rounded family; weight and size do the work, never color. */
-  --text-display: clamp(2.4rem, 6vw, 4rem);   /* home hero only */
-  --text-h1: clamp(2.1rem, 5vw, 3.2rem);      /* page titles */
-  --text-h2: clamp(1.6rem, 3.5vw, 2.3rem);    /* section titles */
-  --text-h3: 1.25rem;                          /* card titles */
-  --text-statement: clamp(1.5rem, 3.2vw, 2.1rem); /* mission and quotes */
-  --text-lead: 1.2rem;
-  --text-body: 1.0625rem;
-  --text-small: 0.9rem;
-  --text-eyebrow: 0.8rem;
+  --text-display: clamp(2.7rem, 6.5vw, 4.6rem);   /* home hero only */
+  --text-h1: clamp(2.4rem, 5.5vw, 3.6rem);      /* page titles */
+  --text-h2: clamp(1.85rem, 4vw, 2.65rem);    /* section titles */
+  --text-h3: 1.4rem;                           /* card titles */
+  --text-statement: clamp(1.7rem, 3.6vw, 2.4rem); /* mission and quotes */
+  --text-lead: 1.35rem;
+  --text-body: 1.1875rem;
+  --text-small: 1rem;
+  --text-eyebrow: 0.875rem;
 
-  --radius: 20px;
+  --radius: 28px;
+  --radius-field: 18px;
   --radius-pill: 999px;
   --max-width: 1120px;
   --space: clamp(1rem, 2vw, 1.5rem);
@@ -78,7 +79,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   line-height: 1.6;
   color: var(--color-text);
   background: var(--color-bg);
@@ -107,7 +108,7 @@ img { max-width: 100%; height: auto; }
 .card p:last-child { margin-bottom: 0; }
 .card .btn { margin-top: auto; align-self: flex-start; }
 
-.btn { display: inline-block; font-weight: 600; text-decoration: none; padding: 0.8rem 1.4rem; border-radius: var(--radius-pill); border: 2px solid transparent; min-height: 44px; cursor: pointer; font-size: 1rem; font-family: inherit; }
+.btn { display: inline-block; font-weight: 600; text-decoration: none; padding: 0.8rem 1.4rem; border-radius: var(--radius-pill); border: 2px solid transparent; min-height: 44px; cursor: pointer; font-size: 1.0625rem; font-family: inherit; }
 .btn--primary { background: var(--color-primary); color: var(--color-on-primary); }
 .btn--primary:hover { background: var(--color-primary-dark); color: var(--color-on-primary); }
 .btn--accent { background: var(--color-accent); color: #ffffff; }
@@ -154,7 +155,7 @@ img { max-width: 100%; height: auto; }
 
 /* FAQ: native details/summary. */
 .faq details { border-bottom: 1px solid var(--color-border); padding-block: 1rem; }
-.faq summary { font-weight: 700; font-size: 1.1rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary { font-weight: 700; font-size: 1.25rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: '+'; font-weight: 800; }
 .faq details[open] summary::after { content: '–'; }
