@@ -1,17 +1,19 @@
 ---
 import Logo from './Logo.astro';
 import { site } from '../site';
+interface Props { theme?: 'light' | 'dark' | 'violet' }
+const { theme = 'light' } = Astro.props;
 const path = Astro.url.pathname;
 ---
 <header class="header">
   <div class="container header__inner">
-    <a href="/" class="header__home" aria-label="DataKindCollective home"><Logo /></a>
+    <a href="/" class="header__home" aria-label="DataKindCollective home"><Logo variant={theme === 'light' ? 'dark' : theme === 'violet' ? 'on-violet' : 'light'} /></a>
     <nav aria-label="Main">
       <ul class="header__nav">
         {site.nav.map((item) => (
           <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
-        <li><a class="btn btn--primary" href="/nonprofits/#request">Request help</a></li>
+        <li><a class="btn btn--accent" href="/nonprofits/#request">Request help</a></li>
       </ul>
     </nav>
   </div>
@@ -23,6 +25,6 @@ const path = Astro.url.pathname;
   .header__home { text-decoration: none; }
   .header__nav { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; }
   .header__nav a:not(.btn) { color: var(--color-text); text-decoration: none; font-weight: 500; padding: 0.6rem 0; display: inline-block; }
-  .header__nav a:not(.btn):hover, .header__nav a[aria-current='page'] { color: var(--color-primary); text-decoration: underline; text-underline-offset: 6px; }
+  .header__nav a:not(.btn):hover, .header__nav a[aria-current='page'] { color: var(--color-text); text-decoration: underline; text-underline-offset: 6px; }
   .header__nav .btn { padding: 0.55rem 1.1rem; }
 </style>

@@ -1,23 +1,46 @@
 ---
-// Placeholder mark from brand Option A. Replace once the brand is chosen.
-interface Props { light?: boolean }
-const { light = false } = Astro.props;
-const main = light ? '#ffffff' : 'var(--color-primary)';
-const accentText = light ? '#ffb4a3' : 'var(--color-accent-text)';
+// Logo: the Data Heart. A heart drawn from data points, in black, with a trail of points in the
+// brand's fluorescent violet running from the top right down to the tip, like data flowing into impact.
+// variant: 'dark' (black on white, default), 'light' (white on black) or 'on-violet' (white on violet, black trail).
+interface Props { variant?: 'dark' | 'light' | 'on-violet'; size?: number }
+const { variant = 'dark', size = 38 } = Astro.props;
+const ink = variant === 'dark' ? '#111111' : '#ffffff';
+const accent = variant === 'dark' ? '#9d00ff' : variant === 'light' ? '#c77dff' : '#111111';
 ---
 <span class="logo">
-  <svg width="36" height="36" viewBox="0 0 56 56" aria-hidden="true">
-    <line x1="12" y1="40" x2="28" y2="14" stroke={main} stroke-width="4" stroke-linecap="round" />
-    <line x1="28" y1="14" x2="44" y2="40" stroke={main} stroke-width="4" stroke-linecap="round" />
-    <line x1="12" y1="40" x2="44" y2="40" stroke="var(--color-accent)" stroke-width="4" stroke-linecap="round" />
-    <circle cx="12" cy="40" r="7" fill={main} />
-    <circle cx="44" cy="40" r="7" fill={main} />
-    <circle cx="28" cy="14" r="7" fill="var(--color-accent)" />
+  <svg width={size} height={size} viewBox="-2 -2 84 84" aria-hidden="true">
+    <circle cx="16" cy="10" r="4.6" fill={ink} />
+    <circle cx="28" cy="10" r="4.6" fill={ink} />
+    <circle cx="52" cy="10" r="4.6" fill={ink} />
+    <circle cx="64" cy="10" r="4.6" fill={accent} />
+    <circle cx="4" cy="22" r="4.6" fill={ink} />
+    <circle cx="16" cy="22" r="4.6" fill={ink} />
+    <circle cx="28" cy="22" r="4.6" fill={ink} />
+    <circle cx="40" cy="22" r="4.6" fill={ink} />
+    <circle cx="52" cy="22" r="4.6" fill={ink} />
+    <circle cx="64" cy="22" r="4.6" fill={accent} />
+    <circle cx="76" cy="22" r="4.6" fill={accent} />
+    <circle cx="4" cy="34" r="4.6" fill={ink} />
+    <circle cx="16" cy="34" r="4.6" fill={ink} />
+    <circle cx="28" cy="34" r="4.6" fill={ink} />
+    <circle cx="40" cy="34" r="4.6" fill={ink} />
+    <circle cx="52" cy="34" r="4.6" fill={ink} />
+    <circle cx="64" cy="34" r="4.6" fill={accent} />
+    <circle cx="76" cy="34" r="4.6" fill={ink} />
+    <circle cx="16" cy="46" r="4.6" fill={ink} />
+    <circle cx="28" cy="46" r="4.6" fill={ink} />
+    <circle cx="40" cy="46" r="4.6" fill={ink} />
+    <circle cx="52" cy="46" r="4.6" fill={accent} />
+    <circle cx="64" cy="46" r="4.6" fill={ink} />
+    <circle cx="28" cy="58" r="4.6" fill={ink} />
+    <circle cx="40" cy="58" r="4.6" fill={accent} />
+    <circle cx="52" cy="58" r="4.6" fill={ink} />
+    <circle cx="40" cy="70" r="4.6" fill={accent} />
   </svg>
-  <span class="logo__text" style={`color:${main}`}>DataKind<span style={`color:${accentText}`}>Collective</span></span>
+  <span class="logo__text" style={`color:${ink}`}>DataKindCollective</span>
 </span>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 0.6rem; }
-  .logo__text { font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
+  .logo { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .logo__text { font-family: var(--font-heading); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.01em; }
 </style>
