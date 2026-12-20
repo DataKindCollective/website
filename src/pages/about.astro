@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import { site } from '../site';
 ---
 <Base title="About us" description={site.mission}>
-  <PageHero eyebrow="About us" title="Technology for good, built by the next generation">
+  <PageHero eyebrow="About us" title='Technology for good, <span class="highlight">built</span> by the next generation'>
     <p>{site.mission}</p>
   </PageHero>
 
@@ -30,7 +30,7 @@ import { site } from '../site';
   <section class="section section--soft">
     <div class="container">
       <h2>Our organization</h2>
-      <p>{site.legalName} is a California nonprofit public benefit corporation and a {site.taxStatus}. Our EIN is {site.ein}.</p>
+      <p>{site.legalName} is a California nonprofit public benefit corporation and a <span class="fact">{site.taxStatus}</span>. Our EIN is {site.ein}.</p>
       <p>Questions? Email us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
     </div>
   </section>

@@ -1,13 +1,14 @@
 /*
  * Brand tokens. Swapping the brand only means changing this block.
- * Brand: black and white, rounded type (Nunito), one accent color (teal) used sparingly.
+ * Brand: black and white, rounded type (Nunito), one accent color (blue) used sparingly:
+ * only for key verbs, primary calls to action and important facts.
  * The logo keeps its own teal and coral (see src/components/Logo.astro).
  */
 :root {
   --color-primary: #111111;
   --color-primary-dark: #000000;
-  --color-accent: #0e7c86;      /* the one brand color: links, highlights, small details */
-  --color-accent-text: #0b6971; /* accent dark enough for small text on white */
+  --color-accent: #2563eb;      /* the one brand color: primary CTAs, key verbs, important facts */
+  --color-accent-text: #1d4ed8; /* hover / small text on white */
   --color-bg: #ffffff;
   --color-bg-soft: #f6f6f6;
   --color-text: #111111;
@@ -40,8 +41,8 @@ h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
 h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); }
 h3 { font-size: 1.25rem; }
 p { margin: 0 0 1em; }
-a { color: var(--color-accent-text); text-underline-offset: 3px; }
-a:hover { color: var(--color-text); }
+a { color: var(--color-text); text-underline-offset: 3px; }
+a:hover { color: var(--color-accent-text); }
 img { max-width: 100%; height: auto; }
 
 :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
@@ -50,7 +51,8 @@ img { max-width: 100%; height: auto; }
 .section { padding-block: clamp(3rem, 8vw, 5.5rem); }
 .section--soft { background: var(--color-bg-soft); }
 .highlight { color: var(--color-accent); }
-.eyebrow { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); margin-bottom: 0.5rem; }
+.fact { color: var(--color-accent-text); font-weight: 700; }
+.eyebrow { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.5rem; }
 .lead { font-size: 1.2rem; color: var(--color-text-muted); max-width: 46rem; }
 
 .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
@@ -67,7 +69,7 @@ img { max-width: 100%; height: auto; }
 
 .list-check { list-style: none; padding: 0; margin: 0 0 1em; display: grid; gap: 0.6rem; }
 .list-check li { padding-left: 1.75rem; position: relative; }
-.list-check li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--color-accent); }
+.list-check li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--color-text); }
 
 .skip-link { position: absolute; left: -999px; top: 0; background: var(--color-text); color: #fff; padding: 0.75rem 1rem; z-index: 10; }
 .skip-link:focus { left: 1rem; top: 1rem; color: #fff; }
