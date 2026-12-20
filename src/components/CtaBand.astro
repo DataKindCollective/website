@@ -1,0 +1,25 @@
+---
+// Black call-to-action band with one violet button. Used near the end of a page.
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Ready to make an impact?',
+  text = 'Join as a student or mentor, or tell us what your nonprofit needs. It only takes a few minutes.',
+} = Astro.props;
+---
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn--accent" href="/students/">Volunteer</a>
+        <a class="btn btn--outline" href="/nonprofits/">Request help</a>
+      </div>
+    </div>
+  </div>
+</section>
