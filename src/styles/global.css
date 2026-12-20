@@ -1,14 +1,14 @@
 /*
  * Brand tokens. Swapping the brand only means changing this block.
- * Brand: black and white, rounded type (Nunito), one accent color (blue) used sparingly:
+ * Brand: black and white, rounded type (M PLUS Rounded 1c), one accent color (fluorescent violet) used sparingly:
  * only for key verbs, primary calls to action and important facts.
  * The logo keeps its own teal and coral (see src/components/Logo.astro).
  */
 :root {
   --color-primary: #111111;
   --color-primary-dark: #000000;
-  --color-accent: #2563eb;      /* the one brand color: primary CTAs, key verbs, important facts */
-  --color-accent-text: #1d4ed8; /* hover / small text on white */
+  --color-accent: #9d00ff;      /* the one brand color: primary CTAs, key verbs, important facts */
+  --color-accent-text: #7a00c7; /* hover / small text on white */
   --color-bg: #ffffff;
   --color-bg-soft: #f6f6f6;
   --color-text: #111111;
@@ -17,8 +17,8 @@
   --color-on-primary-muted: #c9c9c9;
   --color-border: #e6e6e6;
 
-  --font-heading: 'Nunito', ui-rounded, system-ui, sans-serif;
-  --font-body: 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-heading: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif;
+  --font-body: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif;
 
   --radius: 20px;
   --radius-pill: 999px;
@@ -36,7 +36,7 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
 }
-h1, h2, h3 { font-family: var(--font-heading); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 0.5em; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 0.5em; }
 h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
 h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); }
 h3 { font-size: 1.25rem; }
