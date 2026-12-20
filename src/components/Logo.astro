@@ -1,18 +1,40 @@
 ---
-// Logo: triangle of connected nodes in black, with one node and one link highlighted in the brand fluorescent violet.
-interface Props { light?: boolean }
-const { light = false } = Astro.props;
+// Logo: the Data Heart. A heart drawn from data points, in black, with three points in the
+// brand's fluorescent violet (students, mentors and nonprofits), forming a small triangle.
+interface Props { light?: boolean; size?: number }
+const { light = false, size = 34 } = Astro.props;
 const ink = light ? '#ffffff' : '#111111';
-const blue = light ? '#c77dff' : '#9d00ff';
+const accent = light ? '#c77dff' : '#9d00ff';
 ---
 <span class="logo">
-  <svg width="34" height="34" viewBox="0 0 56 56" aria-hidden="true">
-    <line x1="12" y1="42" x2="28" y2="14" stroke={ink} stroke-width="4" stroke-linecap="round" />
-    <line x1="12" y1="42" x2="44" y2="42" stroke={ink} stroke-width="4" stroke-linecap="round" />
-    <line x1="28" y1="14" x2="44" y2="42" stroke={blue} stroke-width="4" stroke-linecap="round" />
-    <circle cx="12" cy="42" r="6.5" fill={ink} />
-    <circle cx="44" cy="42" r="6.5" fill={ink} />
-    <circle cx="28" cy="14" r="6.5" fill={blue} />
+  <svg width={size} height={size} viewBox="-2 -2 84 84" aria-hidden="true">
+    <circle cx="16" cy="10" r="4.6" fill={ink} />
+    <circle cx="28" cy="10" r="4.6" fill={ink} />
+    <circle cx="52" cy="10" r="4.6" fill={ink} />
+    <circle cx="64" cy="10" r="4.6" fill={accent} />
+    <circle cx="4" cy="22" r="4.6" fill={ink} />
+    <circle cx="16" cy="22" r="4.6" fill={ink} />
+    <circle cx="28" cy="22" r="4.6" fill={ink} />
+    <circle cx="40" cy="22" r="4.6" fill={ink} />
+    <circle cx="52" cy="22" r="4.6" fill={ink} />
+    <circle cx="64" cy="22" r="4.6" fill={accent} />
+    <circle cx="76" cy="22" r="4.6" fill={accent} />
+    <circle cx="4" cy="34" r="4.6" fill={ink} />
+    <circle cx="16" cy="34" r="4.6" fill={ink} />
+    <circle cx="28" cy="34" r="4.6" fill={ink} />
+    <circle cx="40" cy="34" r="4.6" fill={ink} />
+    <circle cx="52" cy="34" r="4.6" fill={ink} />
+    <circle cx="64" cy="34" r="4.6" fill={ink} />
+    <circle cx="76" cy="34" r="4.6" fill={ink} />
+    <circle cx="16" cy="46" r="4.6" fill={ink} />
+    <circle cx="28" cy="46" r="4.6" fill={ink} />
+    <circle cx="40" cy="46" r="4.6" fill={ink} />
+    <circle cx="52" cy="46" r="4.6" fill={ink} />
+    <circle cx="64" cy="46" r="4.6" fill={ink} />
+    <circle cx="28" cy="58" r="4.6" fill={ink} />
+    <circle cx="40" cy="58" r="4.6" fill={ink} />
+    <circle cx="52" cy="58" r="4.6" fill={ink} />
+    <circle cx="40" cy="70" r="4.6" fill={ink} />
   </svg>
   <span class="logo__text" style={`color:${ink}`}>DataKindCollective</span>
 </span>
