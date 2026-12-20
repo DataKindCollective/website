@@ -1,6 +1,6 @@
 ---
-// Logo: the Data Heart. A heart drawn from data points, in black, with three points in the
-// brand's fluorescent violet (students, mentors and nonprofits), forming a small triangle.
+// Logo: the Data Heart. A heart drawn from data points, in black, with a trail of points in the
+// brand's fluorescent violet running from the top right down to the tip, like data flowing into impact.
 interface Props { light?: boolean; size?: number }
 const { light = false, size = 34 } = Astro.props;
 const ink = light ? '#ffffff' : '#111111';
@@ -24,17 +24,17 @@ const accent = light ? '#c77dff' : '#9d00ff';
     <circle cx="28" cy="34" r="4.6" fill={ink} />
     <circle cx="40" cy="34" r="4.6" fill={ink} />
     <circle cx="52" cy="34" r="4.6" fill={ink} />
-    <circle cx="64" cy="34" r="4.6" fill={ink} />
+    <circle cx="64" cy="34" r="4.6" fill={accent} />
     <circle cx="76" cy="34" r="4.6" fill={ink} />
     <circle cx="16" cy="46" r="4.6" fill={ink} />
     <circle cx="28" cy="46" r="4.6" fill={ink} />
     <circle cx="40" cy="46" r="4.6" fill={ink} />
-    <circle cx="52" cy="46" r="4.6" fill={ink} />
+    <circle cx="52" cy="46" r="4.6" fill={accent} />
     <circle cx="64" cy="46" r="4.6" fill={ink} />
     <circle cx="28" cy="58" r="4.6" fill={ink} />
-    <circle cx="40" cy="58" r="4.6" fill={ink} />
+    <circle cx="40" cy="58" r="4.6" fill={accent} />
     <circle cx="52" cy="58" r="4.6" fill={ink} />
-    <circle cx="40" cy="70" r="4.6" fill={ink} />
+    <circle cx="40" cy="70" r="4.6" fill={accent} />
   </svg>
   <span class="logo__text" style={`color:${ink}`}>DataKindCollective</span>
 </span>
