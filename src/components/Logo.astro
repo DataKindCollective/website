@@ -1,23 +1,23 @@
 ---
-// Placeholder mark from brand Option A. Replace once the brand is chosen.
+// Logo: teal and coral network mark (brand Option A), kept in color on the black-and-white site.
 interface Props { light?: boolean }
 const { light = false } = Astro.props;
-const main = light ? '#ffffff' : 'var(--color-primary)';
-const accentText = light ? '#ffb4a3' : 'var(--color-accent-text)';
+const main = light ? '#ffffff' : '#0f4c5c';
+const accentText = light ? '#ff9d86' : '#c8492c';
 ---
 <span class="logo">
   <svg width="36" height="36" viewBox="0 0 56 56" aria-hidden="true">
     <line x1="12" y1="40" x2="28" y2="14" stroke={main} stroke-width="4" stroke-linecap="round" />
     <line x1="28" y1="14" x2="44" y2="40" stroke={main} stroke-width="4" stroke-linecap="round" />
-    <line x1="12" y1="40" x2="44" y2="40" stroke="var(--color-accent)" stroke-width="4" stroke-linecap="round" />
+    <line x1="12" y1="40" x2="44" y2="40" stroke="#f26b4f" stroke-width="4" stroke-linecap="round" />
     <circle cx="12" cy="40" r="7" fill={main} />
     <circle cx="44" cy="40" r="7" fill={main} />
-    <circle cx="28" cy="14" r="7" fill="var(--color-accent)" />
+    <circle cx="28" cy="14" r="7" fill="#f26b4f" />
   </svg>
   <span class="logo__text" style={`color:${main}`}>DataKind<span style={`color:${accentText}`}>Collective</span></span>
 </span>
 
 <style>
   .logo { display: inline-flex; align-items: center; gap: 0.6rem; }
-  .logo__text { font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
+  .logo__text { font-family: var(--font-heading); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.01em; }
 </style>

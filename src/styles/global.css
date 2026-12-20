@@ -1,24 +1,25 @@
 /*
- * Brand tokens. Swapping the brand direction only means changing this block.
- * Current: Option A "Bridge" (teal + coral) as a placeholder until the brand is chosen.
+ * Brand tokens. Swapping the brand only means changing this block.
+ * Brand: black and white, rounded type (Nunito), one accent color (teal) used sparingly.
+ * The logo keeps its own teal and coral (see src/components/Logo.astro).
  */
 :root {
-  --color-primary: #0f4c5c;
-  --color-primary-dark: #0a3440;
-  --color-accent: #f26b4f;
-  --color-accent-text: #b8432a; /* accent dark enough for text on light backgrounds */
+  --color-primary: #111111;
+  --color-primary-dark: #000000;
+  --color-accent: #0e7c86;      /* the one brand color: links, highlights, small details */
+  --color-accent-text: #0b6971; /* accent dark enough for small text on white */
   --color-bg: #ffffff;
-  --color-bg-soft: #f7f5f0;
-  --color-text: #1a1a1a;
-  --color-text-muted: #4a4a4a;
+  --color-bg-soft: #f6f6f6;
+  --color-text: #111111;
+  --color-text-muted: #555555;
   --color-on-primary: #ffffff;
-  --color-on-primary-muted: #d6e6ea;
-  --color-border: #e2e2e2;
+  --color-on-primary-muted: #c9c9c9;
+  --color-border: #e6e6e6;
 
-  --font-heading: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito', ui-rounded, system-ui, sans-serif;
 
-  --radius: 12px;
+  --radius: 20px;
   --radius-pill: 999px;
   --max-width: 1120px;
   --space: clamp(1rem, 2vw, 1.5rem);
@@ -34,13 +35,13 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
 }
-h1, h2, h3 { font-family: var(--font-heading); line-height: 1.15; margin: 0 0 0.5em; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 0.5em; }
 h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
 h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); }
 h3 { font-size: 1.25rem; }
 p { margin: 0 0 1em; }
-a { color: var(--color-primary); }
-a:hover { color: var(--color-primary-dark); }
+a { color: var(--color-accent-text); text-underline-offset: 3px; }
+a:hover { color: var(--color-text); }
 img { max-width: 100%; height: auto; }
 
 :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
@@ -48,19 +49,20 @@ img { max-width: 100%; height: auto; }
 .container { width: min(100% - 2 * var(--space), var(--max-width)); margin-inline: auto; }
 .section { padding-block: clamp(3rem, 8vw, 5.5rem); }
 .section--soft { background: var(--color-bg-soft); }
+.highlight { color: var(--color-accent); }
 .eyebrow { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); margin-bottom: 0.5rem; }
 .lead { font-size: 1.2rem; color: var(--color-text-muted); max-width: 46rem; }
 
 .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-.card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.card { background: var(--color-bg); border: 1px solid var(--color-border); box-shadow: 0 1px 2px rgba(0,0,0,0.04); border-radius: var(--radius); padding: 1.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .card p:last-child { margin-bottom: 0; }
 .card .btn { margin-top: auto; align-self: flex-start; }
 
 .btn { display: inline-block; font-weight: 600; text-decoration: none; padding: 0.8rem 1.4rem; border-radius: var(--radius-pill); border: 2px solid transparent; min-height: 44px; cursor: pointer; font-size: 1rem; font-family: inherit; }
 .btn--primary { background: var(--color-primary); color: var(--color-on-primary); }
 .btn--primary:hover { background: var(--color-primary-dark); color: var(--color-on-primary); }
-.btn--accent { background: var(--color-accent); color: var(--color-text); }
-.btn--accent:hover { color: var(--color-text); filter: brightness(0.95); }
+.btn--accent { background: var(--color-accent); color: #ffffff; }
+.btn--accent:hover { background: var(--color-accent-text); color: #ffffff; }
 .btn--outline { border-color: currentColor; color: inherit; background: transparent; }
 
 .list-check { list-style: none; padding: 0; margin: 0 0 1em; display: grid; gap: 0.6rem; }
