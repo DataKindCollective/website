@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="940" viewBox="0 0 240 940" role="img" aria-labelledby="story-title">
+  <title id="story-title">Messy data, turned by students, mentors and nonprofits working together into clear insights and more good.</title>
+  <g fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 1. messy data -->
+    <path d="M36 112 C 56 46, 88 156, 108 92 S 150 36, 162 100 S 118 168, 92 122 S 150 56, 204 108" />
+    <!-- 2. the team: student (cap), mentor (bulb), nonprofit (home) -->
+    <path d="M120 300 L60 404 L180 404 Z" stroke-width="5" />
+    <circle cx="120" cy="300" r="32" fill="#ffffff" />
+    <circle cx="60" cy="404" r="32" fill="#ffffff" />
+    <circle cx="180" cy="404" r="32" fill="#ffffff" />
+    <path d="M100 298 L120 288 L140 298 L120 308 Z" stroke-width="4.5" />
+    <path d="M108 303 V312 C108 318 132 318 132 312 V303" stroke-width="4.5" />
+    <circle cx="60" cy="397" r="11" stroke-width="4.5" />
+    <path d="M55 414 H65 M57 420 H63" stroke-width="4.5" />
+    <path d="M166 408 L180 394 L194 408 V420 H166 Z" stroke-width="4.5" />
+    <!-- 3. clear insights -->
+    <path d="M48 556 V684 H204" />
+    <rect x="68" y="644" width="22" height="40" rx="9" />
+    <rect x="102" y="620" width="22" height="64" rx="9" />
+    <rect x="136" y="592" width="22" height="92" rx="9" />
+    <!-- 4. more good -->
+    <path d="M120 884 C 68 852, 50 816, 58 794 C 66 770, 104 768, 120 794 C 136 768, 174 770, 182 794 C 190 816, 172 852, 120 884 Z" />
+  </g>
+  <!-- data points in the mess -->
+  <g fill="#111111"><circle cx="30" cy="62" r="5" /><circle cx="208" cy="56" r="5" /><circle cx="186" cy="158" r="5" /><circle cx="54" cy="164" r="5" /></g>
+  <!-- the violet thread -->
+  <g fill="none" stroke="#9d00ff" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 15">
+    <path d="M120 212 V256" /><path d="M120 496 V540" /><path d="M120 724 V768" />
+  </g>
+  <rect x="170" y="562" width="22" height="122" rx="9" fill="#9d00ff" />
+  <circle cx="120" cy="822" r="10" fill="#9d00ff" />
+  <g fill="#111111" font-family="'M PLUS Rounded 1c', Arial, sans-serif" font-weight="800" font-size="17" text-anchor="middle">
+    <text x="120" y="196">messy data</text>
+    <text x="120" y="462">students + mentors</text>
+    <text x="120" y="484">+ nonprofits</text>
+    <text x="120" y="712">clear insights</text>
+    <text x="120" y="922">more good</text>
+  </g>
+</svg>

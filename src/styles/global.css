@@ -53,6 +53,7 @@
   --color-error: #ffb4a8;
 }
 [data-theme='dark'] .highlight { color: #c77dff; }
+[data-theme='dark'] { --rail-accent: #c77dff; }
 
 [data-theme='violet'] {
   --color-bg: #9d00ff;
@@ -69,12 +70,21 @@
   --color-error: #ffffff;
 }
 [data-theme='violet'] .highlight { color: #111111; }
+[data-theme='violet'] { --rail-accent: #111111; }
 [data-theme='violet'] .fact { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 [data-theme='violet'] .btn--accent { color: #111111; }
 [data-theme='violet'] .btn--accent:hover { background: #f1defe; color: #111111; }
 [data-theme='violet'] .facts li.fact { border-color: #ffffff; }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+/* Page layout: a sticky left bar with the story doodle on wide screens. */
+:root { --rail-accent: #9d00ff; }
+.rail { display: none; }
+@media (min-width: 1100px) {
+  .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+  .rail { display: flex; align-items: flex-start; justify-content: center; position: sticky; top: 0; height: 100vh; padding: 2.5rem 1rem 1.5rem; border-right: 1px solid var(--color-border); color: var(--color-text); background: var(--color-bg); }
+}
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;

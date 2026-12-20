@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import StoryRail from '../components/StoryRail.astro';
 import { site } from '../site';
 
 // theme: 'light' (default, white), 'dark' (black page) or 'violet' (fluorescent violet page).
@@ -41,9 +42,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body data-theme={theme}>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header theme={theme} />
-    <main id="main">
-      <slot />
-    </main>
+    <div class="layout">
+      <aside class="rail"><StoryRail /></aside>
+      <main id="main">
+        <slot />
+      </main>
+    </div>
     <Footer theme={theme} />
   </body>
 </html>
