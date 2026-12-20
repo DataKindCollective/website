@@ -4,8 +4,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../site';
 
-interface Props { title?: string; description?: string }
-const { title, description = site.mission } = Astro.props;
+// theme: 'light' (default, white), 'dark' (black page) or 'violet' (fluorescent violet page).
+interface Props { title?: string; description?: string; theme?: 'light' | 'dark' | 'violet' }
+const { title, description = site.mission, theme = 'light' } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -37,12 +38,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       email: site.contactEmail,
     })} />
   </head>
-  <body>
+  <body data-theme={theme}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <Header theme={theme} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer theme={theme} />
   </body>
 </html>
