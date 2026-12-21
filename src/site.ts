@@ -8,8 +8,9 @@ export const site = {
   tagline: 'Students putting data, technology and AI to work for good.',
   mission:
     'DataKindCollective helps nonprofits run more effectively with data, technology and AI by pairing them with high school and college students, guided by industry mentors.',
-  // Public contact email. Leave empty to hide it everywhere (set PUBLIC_CONTACT_EMAIL once a domain email exists).
-  contactEmail: (import.meta.env.PUBLIC_CONTACT_EMAIL || '') as string,
+  // Public contact email: a Cloudflare Email Routing address that forwards privately.
+  // Never put a personal address here. Set this to '' to hide the email everywhere.
+  contactEmail: (import.meta.env.PUBLIC_CONTACT_EMAIL || 'hello@datakindcollective.com') as string,
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
   nav: [
     { href: '/students/', label: 'Students' },
