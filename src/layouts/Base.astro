@@ -36,7 +36,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       description: site.mission,
       taxID: site.ein,
       nonprofitStatus: 'Nonprofit501c3',
-      email: site.contactEmail,
+      ...(site.contactEmail ? { email: site.contactEmail } : {}),
     })} />
   </head>
   <body data-theme={theme}>

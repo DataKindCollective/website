@@ -41,7 +41,7 @@ const enabled = Boolean(site.formEndpoint);
   })}
   <p class="form__status" role="status" aria-live="polite"></p>
   {!enabled && (
-    <p class="form__notice">Online sign-up opens soon. Until then, email us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+    <p class="form__notice">Online sign-up opens soon.{site.contactEmail && <> Until then, email us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</>}</p>
   )}
   <button class="btn btn--accent" type="submit">{submitLabel}</button>
 </form>
@@ -72,7 +72,7 @@ const enabled = Boolean(site.formEndpoint);
         return;
       }
       if (!form.dataset.endpoint) {
-        if (status) status.textContent = 'Online sign-up is not open yet. Please email us instead.';
+        if (status) status.textContent = 'Online sign-up is not open yet. Please check back soon.';
         return;
       }
       const data = new FormData(form);
@@ -84,7 +84,7 @@ const enabled = Boolean(site.formEndpoint);
         await fetch(form.dataset.endpoint!, { method: 'POST', mode: 'no-cors', body: data });
         window.location.href = `/thanks/?type=${encodeURIComponent(form.dataset.formType!)}`;
       } catch {
-        if (status) status.textContent = 'Something went wrong. Please try again, or email us instead.';
+        if (status) status.textContent = 'Something went wrong. Please try again in a moment.';
         if (button) { button.disabled = false; button.textContent = 'Try again'; }
       }
     });
