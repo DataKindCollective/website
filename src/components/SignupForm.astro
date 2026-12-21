@@ -84,7 +84,7 @@ const enabled = Boolean(site.formEndpoint);
         await fetch(form.dataset.endpoint!, { method: 'POST', mode: 'no-cors', body: data });
         window.location.href = `/thanks/?type=${encodeURIComponent(form.dataset.formType!)}`;
       } catch {
-        if (status) status.textContent = 'Something went wrong. Please try again, or email us instead.';
+        if (status) status.textContent = 'Something went wrong. Please try again in a moment.';
         if (button) { button.disabled = false; button.textContent = 'Try again'; }
       }
     });
