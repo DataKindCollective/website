@@ -32,7 +32,7 @@ import CtaBand from '../components/CtaBand.astro';
     <div class="container">
       <h2>Our organization</h2>
       <p>{site.legalName} is a California nonprofit public benefit corporation and a <span class="fact">{site.taxStatus}</span>. Our EIN is {site.ein}.</p>
-      <p>Questions? Email us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+      {site.contactEmail && <p>Questions? Email us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>}
     </div>
   </section>
 
