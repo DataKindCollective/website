@@ -38,7 +38,7 @@
   --space: clamp(1rem, 2vw, 1.5rem);
 }
 
-/* Page themes. Set with <Base theme="dark" | "violet">. White stays the default. */
+/* Page themes. Set with <Base theme="dark" | "lavender">. White stays the default. */
 [data-theme='dark'] {
   --color-bg: #111111;
   --color-bg-soft: #1c1c1c;
@@ -55,26 +55,18 @@
 [data-theme='dark'] .highlight { color: #c77dff; }
 [data-theme='dark'] { --rail-accent: #c77dff; }
 
-[data-theme='violet'] {
-  --color-bg: #9d00ff;
-  --color-bg-soft: #8600db;
-  --color-text: #ffffff;
-  --color-text-muted: #f1defe;
-  --color-border: #c27aff;
-  --color-primary: #111111;       /* black buttons and a black CTA band */
-  --color-primary-dark: #000000;
-  --color-on-primary: #ffffff;
-  --color-on-primary-muted: #c9c9c9;
-  --color-accent: #ffffff;        /* the "accent" button turns white */
-  --color-accent-text: #ffffff;
-  --color-error: #ffffff;
+[data-theme='lavender'] {
+  --color-bg: #f3e8ff;
+  --color-bg-soft: #dfcbff;
+  --color-text: #2a1245;          /* deep plum instead of black */
+  --color-text-muted: #4d3966;
+  --color-border: #cdb0f5;
+  --color-primary: #2a1245;       /* plum buttons and a plum CTA band */
+  --color-primary-dark: #1b0a30;
+  --color-accent-text: #6d00b3;   /* darker violet for words on lavender */
 }
-[data-theme='violet'] .highlight { color: #111111; }
-[data-theme='violet'] { --rail-accent: #111111; }
-[data-theme='violet'] .fact { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-[data-theme='violet'] .btn--accent { color: #111111; }
-[data-theme='violet'] .btn--accent:hover { background: #f1defe; color: #111111; }
-[data-theme='violet'] .facts li.fact { border-color: #ffffff; }
+[data-theme='lavender'] .highlight { color: var(--color-accent-text); }
+[data-theme='lavender'] .card { background: #fdfbff; padding: clamp(1.5rem, 3vw, 2.25rem); }
 
 *, *::before, *::after { box-sizing: border-box; }
 

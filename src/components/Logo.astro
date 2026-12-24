@@ -1,11 +1,11 @@
 ---
 // Logo: the Data Heart. A heart drawn from data points, in black, with a trail of points in the
 // brand's fluorescent violet running from the top right down to the tip, like data flowing into impact.
-// variant: 'dark' (black on white, default), 'light' (white on black) or 'on-violet' (white on violet, black trail).
-interface Props { variant?: 'dark' | 'light' | 'on-violet'; size?: number }
+// variant: 'dark' (black on white, default), 'light' (white on black) or 'on-lavender' (plum on lavender).
+interface Props { variant?: 'dark' | 'light' | 'on-lavender'; size?: number }
 const { variant = 'dark', size = 38 } = Astro.props;
-const ink = variant === 'dark' ? '#111111' : '#ffffff';
-const accent = variant === 'dark' ? '#9d00ff' : variant === 'light' ? '#c77dff' : '#111111';
+const ink = variant === 'dark' ? '#111111' : variant === 'on-lavender' ? '#2a1245' : '#ffffff';
+const accent = variant === 'light' ? '#c77dff' : '#9d00ff';
 ---
 <span class="logo">
   <svg width={size} height={size} viewBox="-2 -2 84 84" aria-hidden="true">
