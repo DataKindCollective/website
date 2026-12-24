@@ -51,6 +51,7 @@
   --color-on-primary-muted: #555555;
   --color-accent-text: #c77dff;   /* light violet for words on black */
   --color-error: #ffb4a8;
+  --color-field-text: #111111;    /* form fields stay white, so typed text stays black */
 }
 [data-theme='dark'] .highlight { color: #c77dff; }
 [data-theme='dark'] { --rail-accent: #c77dff; }
@@ -122,6 +123,12 @@ img { max-width: 100%; height: auto; }
 .list-check li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--color-text); }
 
 /* ---- Section styles (see brand book, section 7) ---- */
+
+/* Ribbons: light bands that break up a dark page.
+   .section--ribbon puts a grey band with white edges behind a section; its cards keep the dark theme.
+   .ribbon is a slim divider with no content. */
+.section--ribbon { background: #e6e6e6; border-block: 14px solid #ffffff; }
+.ribbon { height: 28px; background: linear-gradient(#ffffff 50%, #e6e6e6 50%); }
 
 /* Section intro: eyebrow, title, optional lead. */
 .section-head { max-width: 46rem; margin-bottom: 2.5rem; }
