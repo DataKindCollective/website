@@ -5,8 +5,8 @@ import Footer from '../components/Footer.astro';
 import StoryRail from '../components/StoryRail.astro';
 import { site } from '../site';
 
-// theme: 'light' (default, white), 'dark' (black page) or 'violet' (fluorescent violet page).
-interface Props { title?: string; description?: string; theme?: 'light' | 'dark' | 'violet' }
+// theme: 'light' (default, white), 'dark' (black page) or 'lavender' (soft purple page).
+interface Props { title?: string; description?: string; theme?: 'light' | 'dark' | 'lavender' }
 const { title, description = site.mission, theme = 'light' } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);

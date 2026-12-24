@@ -1,13 +1,13 @@
 ---
 import Logo from './Logo.astro';
 import { site } from '../site';
-interface Props { theme?: 'light' | 'dark' | 'violet' }
+interface Props { theme?: 'light' | 'dark' | 'lavender' }
 const { theme = 'light' } = Astro.props;
 const path = Astro.url.pathname;
 ---
 <header class="header">
   <div class="container header__inner">
-    <a href="/" class="header__home" aria-label="DataKindCollective home"><Logo variant={theme === 'light' ? 'dark' : theme === 'violet' ? 'on-violet' : 'light'} /></a>
+    <a href="/" class="header__home" aria-label="DataKindCollective home"><Logo variant={theme === 'light' ? 'dark' : theme === 'lavender' ? 'on-lavender' : 'light'} /></a>
     <nav aria-label="Main">
       <ul class="header__nav">
         {site.nav.map((item) => (
