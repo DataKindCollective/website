@@ -67,7 +67,6 @@
   --color-accent-text: #6d00b3;   /* darker violet for words on lavender */
 }
 [data-theme='lavender'] .highlight { color: var(--color-accent-text); }
-[data-theme='lavender'] .card { background: #fdfbff; padding: clamp(1.5rem, 3vw, 2.25rem); }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -125,23 +124,19 @@ img { max-width: 100%; height: auto; }
 /* ---- Section styles (see brand book, section 7) ---- */
 
 /* Ribbons: light bands that break up a dark page.
-   .section--ribbon puts a grey band with white edges behind a section; its cards keep the dark theme.
+   .section--ribbon puts a grey band with white edges behind a section, with dark text on it.
    .ribbon is a slim divider with no content. */
-.section--ribbon { background: #e6e6e6; border-block: 14px solid #ffffff; }
+.section--ribbon { --color-text: #111111; --color-text-muted: #444444; --color-border: #a8a8a8; color: var(--color-text); background: #e6e6e6; border-block: 14px solid #ffffff; }
 .ribbon { height: 28px; background: linear-gradient(#ffffff 50%, #e6e6e6 50%); }
 
-/* Trio: three equal boxes joined in one row, split by thin lines, with centered underlined titles.
-   Stacks into one column on small screens. */
-.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
-.trio__col { padding: clamp(1.25rem, 2.5vw, 2rem); }
-.trio__col + .trio__col { border-left: 1px solid var(--trio-line, var(--color-border)); }
-.trio h2 { font-size: var(--text-h3); text-align: center; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; margin-bottom: 1.25rem; }
-.trio .list-check { margin: 0; }
-[data-theme='dark'] .trio { --trio-line: #ffffff; }
-[data-theme='lavender'] .trio { background: #fdfbff; }
-@media (max-width: 760px) {
-  .trio { grid-template-columns: 1fr; }
-  .trio__col + .trio__col { border-left: 0; border-top: 1px solid var(--trio-line, var(--color-border)); }
+/* Columns: plain text side by side on the section background, no boxes, split by thin lines.
+   Any number of equal columns; stacks on small screens. */
+.columns { display: grid; gap: 2rem; }
+.columns > * > :last-child { margin-bottom: 0; }
+.columns > * + * { border-top: 1px solid var(--color-border); padding-top: 2rem; }
+@media (min-width: 701px) {
+  .columns { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); }
+  .columns > * + * { border-top: 0; padding-top: 0; border-left: 1px solid var(--color-border); padding-left: clamp(1.25rem, 3vw, 2.5rem); }
 }
 
 /* Section intro: eyebrow, title, optional lead. */
