@@ -130,6 +130,20 @@ img { max-width: 100%; height: auto; }
 .section--ribbon { background: #e6e6e6; border-block: 14px solid #ffffff; }
 .ribbon { height: 28px; background: linear-gradient(#ffffff 50%, #e6e6e6 50%); }
 
+/* Trio: three equal boxes joined in one row, split by thin lines, with centered underlined titles.
+   Stacks into one column on small screens. */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
+.trio__col { padding: clamp(1.25rem, 2.5vw, 2rem); }
+.trio__col + .trio__col { border-left: 1px solid var(--trio-line, var(--color-border)); }
+.trio h2 { font-size: var(--text-h3); text-align: center; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; margin-bottom: 1.25rem; }
+.trio .list-check { margin: 0; }
+[data-theme='dark'] .trio { --trio-line: #ffffff; }
+[data-theme='lavender'] .trio { background: #fdfbff; }
+@media (max-width: 760px) {
+  .trio { grid-template-columns: 1fr; }
+  .trio__col + .trio__col { border-left: 0; border-top: 1px solid var(--trio-line, var(--color-border)); }
+}
+
 /* Section intro: eyebrow, title, optional lead. */
 .section-head { max-width: 46rem; margin-bottom: 2.5rem; }
 .section-head h2 { margin-bottom: 0.4em; }
