@@ -9,7 +9,6 @@ data, technology and AI.
 - [Astro](https://astro.build): static site, no server to maintain
 - Hosting: Cloudflare Workers static assets (free), configured in `wrangler.jsonc`, with a preview URL for every pull request
 - Portal (`/portal/`): sign-in, onboarding, projects and dashboards, run by a Cloudflare Worker (see [`docs/portal.md`](./docs/portal.md))
-- Forms: Google Apps Script → Google Sheets (see [`apps-script/`](./apps-script))
 - CI: GitHub Actions builds the site, validates HTML and accessibility rules, and checks links
 
 ## Pages
@@ -17,9 +16,9 @@ data, technology and AI.
 | Page | Path |
 | --- | --- |
 | Home and mission | `/` |
-| Student volunteers (sign-up form) | `/students/` |
-| Corporate mentors (sign-up form) | `/mentors/` |
-| Nonprofits: request help (form) | `/nonprofits/` |
+| Student volunteers | `/students/` |
+| Corporate mentors | `/mentors/` |
+| Nonprofits: request help | `/nonprofits/` |
 | About | `/about/` |
 
 ## Quick start
@@ -37,7 +36,6 @@ Copy `.env.example` to `.env` for local development. In production these are set
 
 | Variable | Purpose |
 | --- | --- |
-| `PUBLIC_FORM_ENDPOINT` | Google Apps Script web app URL that stores form submissions |
 | `PUBLIC_CONTACT_EMAIL` | Contact email shown on the site |
 
 ## Deploying

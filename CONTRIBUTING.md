@@ -25,5 +25,5 @@ npm test        # build + HTML/accessibility validation + link check
 - `src/site.ts`: organization facts (name, EIN, mission, contact email, nav)
 - `src/styles/global.css`: brand colors and fonts (the `:root` block)
 - `src/pages/`: one file per page
-- `src/components/`: header, footer, logo, sign-up form
-- `apps-script/`: the Google Sheets form backend
+- `src/components/`: header, footer, logo, sign-up panel
+- `src/worker/`: the portal: sign-in, onboarding, projects and dashboards (see `docs/portal.md`)
