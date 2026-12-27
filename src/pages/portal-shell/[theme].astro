@@ -50,5 +50,35 @@ const { theme } = Astro.props;
   .portal [aria-current='true'] { font-weight: 800; text-decoration-thickness: 3px; }
   .portal summary { cursor: pointer; font-weight: 700; }
   .portal details[open] summary { margin-bottom: 1rem; }
-  .two { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+  .two { display: grid; gap: 1.5rem; margin-bottom: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
+  .two > .panel { margin-bottom: 0; }
+  .portal article.panel h3 { margin-bottom: 0.25em; }
+  .panel--action { border: 3px solid var(--color-accent); }
+  .panel--action form + form { margin-top: 1.5rem; }
+  .pill--alert { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+  .inline { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  .inline select { font: inherit; padding: 0.4rem 0.6rem; min-height: 44px; border: 1px solid #8a8a8a; border-radius: var(--radius-field); background: #fff; color: #111; }
+  .tiles { display: grid; gap: 1.25rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); margin: 1.5rem 0 2.5rem; }
+  .tiles > div { border-top: 4px solid var(--color-text); padding-top: 0.75rem; }
+  .tiles dt { font-size: var(--text-small); font-weight: 700; }
+  .tiles dd { margin: 0; font-size: 2.2rem; font-weight: 800; line-height: 1.25; }
+  .tiles .tiles__note { font-size: var(--text-small); font-weight: 400; color: var(--color-text-muted); }
+  .meter { margin: 0 0 1.25rem; }
+  .meter__track { position: relative; height: 14px; border-radius: 7px; background: var(--color-border); }
+  .meter__bar { height: 100%; border-radius: 7px; background: var(--rail-accent); }
+  .meter__today { position: absolute; top: -5px; width: 3px; height: 24px; margin-left: -1px; background: var(--color-text); }
+  .meter p { margin: 0.6rem 0 0; font-size: var(--text-small); color: var(--color-text-muted); }
+  .weekly { margin: 0; }
+  .weekly figcaption { display: grid; margin-bottom: 1rem; }
+  .weekly figcaption strong { font-size: 1.3rem; }
+  .weekly figcaption span { font-size: var(--text-small); color: var(--color-text-muted); }
+  .weekly .scroll { margin: 0; }
+  .weekly table { display: block; min-width: 15rem; }
+  .weekly tbody { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .weekly tr { display: flex; flex-direction: column-reverse; }
+  /* The space above the plot holds the label of the tallest bar, so bar heights stay in proportion. */
+  .weekly td { height: 150px; padding: 1.5rem 0 0; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--color-text-muted); }
+  .weekly th[scope='row'] { padding: 0.4rem 0.2rem 0; border: 0; height: 2.8rem; line-height: 1.2; text-align: center; font-size: 0.8rem; font-weight: 500; }
+  .weekly__bar { position: relative; width: min(24px, 70%); background: var(--rail-accent); border-radius: 4px 4px 0 0; }
+  .weekly__value { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: 0.85rem; font-weight: 700; }
 </style>

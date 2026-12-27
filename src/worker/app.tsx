@@ -8,6 +8,7 @@ import type { Db } from './db.ts';
 import { CONTACT, isOpen } from './env.ts';
 import { home } from './home.tsx';
 import { applications } from './applications.tsx';
+import { projectPages } from './project-pages.tsx';
 import { signatures } from './signatures.tsx';
 import { page, type App } from './ui.tsx';
 
@@ -49,6 +50,7 @@ export function createApp(db?: Db) {
 
   app.route('/portal', auth);
   app.route('/portal/admin', admin);
+  app.route('/portal/projects', projectPages);
   app.route('/portal/sign', signatures);
   app.route('/portal/apply', applications);
   app.route('/portal', home);

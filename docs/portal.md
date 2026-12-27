@@ -14,6 +14,16 @@ The portal shows "Online sign-up opens soon" until these are done once in the Cl
 
 To close the portal again, delete the `ADMIN_EMAILS` secret. No data is lost.
 
+## From application to finished project
+
+1. **Applications:** confirm each check, then approve, ask for more information or decline.
+2. **Projects:** approve the request, then add at least one volunteer and one mentor. The portal explains any rule that stops you.
+3. **Start** the project. The mentor adds milestones, and everyone logs hours.
+4. The mentor asks the nonprofit to review. The stakeholder accepts the work or sends it back.
+
+A project shows as "Falling behind" when a milestone is overdue, or when the share of milestones done trails the
+share of time used by more than 25 points. The dashboard numbers are worked out in `src/worker/analytics.ts`.
+
 ## How data is stored
 
 One SQLite database inside one Durable Object (`PortalStore`). Cloudflare creates it on the first deploy.
