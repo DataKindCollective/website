@@ -12,6 +12,7 @@ const themes: Record<Role, string> = { student: 'lavender', mentor: 'dark', nonp
 /** Short messages shown after a redirect, as ?done=key. */
 export const notices: Record<string, string> = {
   saved: 'Saved.',
+  submitted: 'Your application is on its way to us. Thank you!',
   signedout: 'You are signed out.',
 };
 
