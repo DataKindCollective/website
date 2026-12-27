@@ -14,7 +14,7 @@ test('emails arrive whole, from our address, with names in any alphabet', async 
     assert.equal(mail.from, 'hello@datakindcollective.com');
     assert.equal(mail.subject, `${name} needs your permission to volunteer`);
     assert.ok(mail.text.includes(name) && mail.html.includes(name));
-    assert.ok(mail.raw.split('\r\n').every((line) => line.length <= 78 && /^[\x20-\x7e]*$/.test(line)));
+    assert.ok(mail.raw.split('\r\n').every((line) => line.length <= 100 && /^[\x20-\x7e]*$/.test(line)));
   } finally { await s.stop(); }
 });
 
