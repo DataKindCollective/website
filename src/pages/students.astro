@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import SignupForm from '../components/SignupForm.astro';
+import JoinPortal from '../components/JoinPortal.astro';
 ---
 <Base theme="lavender" title="Volunteer as a student" description="High school and college students: use your data, tech and AI skills to help nonprofits, with guidance from industry mentors.">
   <PageHero eyebrow="For students" title='Use your skills to <span class="highlight">help</span> nonprofits do more'>
@@ -34,21 +34,9 @@ import SignupForm from '../components/SignupForm.astro';
   <section class="section section--soft" id="apply">
     <div class="container">
       <h2>Sign up as a student volunteer</h2>
-      <p>We'll get back to you about upcoming projects that match your interests.</p>
-      <SignupForm
-        formType="student"
-        submitLabel="Sign me up"
-        fields={[
-          { name: 'name', label: 'Full name', required: true, autocomplete: 'name' },
-          { name: 'email', label: 'Email', type: 'email', required: true, autocomplete: 'email' },
-          { name: 'school', label: 'School', required: true },
-          { name: 'level', label: 'Grade or year', type: 'select', required: true, options: ['High school: 9th', 'High school: 10th', 'High school: 11th', 'High school: 12th', 'College: 1st year', 'College: 2nd year', 'College: 3rd year', 'College: 4th year or above', 'Graduate student'] },
-          { name: 'skills', label: 'Skills and tools you know', type: 'textarea', hint: 'For example: Excel, Python, SQL, Tableau, web design, ChatGPT or Claude. It is fine to say you are just starting out.' },
-          { name: 'interests', label: 'Causes you care about', type: 'textarea', hint: 'For example: education, environment, food security, health, animals.' },
-          { name: 'hours', label: 'Hours per week you can give', type: 'select', required: true, options: ['1–2', '3–5', '6–10', '10+'] },
-          { name: 'guardianEmail', label: 'Parent or guardian email', type: 'email', hint: 'Required if you are under 18.' },
-        ]}
-      />
+      <JoinPortal as="student" button="Create an account" steps={['Tell us about your school, skills and available hours', 'Your school confirms that you are enrolled, and approves of you volunteering if you are in high school', 'A parent or guardian gives permission if you are under 18', 'We review your application and match you with a team']}>
+        <p>You need to be at least 13. It takes about ten minutes, and we email the forms to your school and parent for you.</p>
+      </JoinPortal>
     </div>
   </section>
 </Base>

@@ -13,6 +13,8 @@ const themes: Record<Role, string> = { student: 'lavender', mentor: 'dark', nonp
 export const notices: Record<string, string> = {
   saved: 'Saved.',
   submitted: 'Your application is on its way to us. Thank you!',
+  sent: 'Email sent.',
+  uploaded: 'Document uploaded.',
   signedout: 'You are signed out.',
 };
 
