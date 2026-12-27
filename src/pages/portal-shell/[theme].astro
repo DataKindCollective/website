@@ -43,4 +43,12 @@ const { theme } = Astro.props;
   .facts-list { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin: 0 0 1rem; }
   .facts-list dt { font-size: var(--text-small); color: var(--color-text-muted); }
   .facts-list dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; margin-bottom: 1.5rem; }
+  .portal table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+  .portal th { text-align: left; font-size: var(--text-small); color: var(--color-text-muted); }
+  .portal th, .portal td { padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+  .portal [aria-current='true'] { font-weight: 800; text-decoration-thickness: 3px; }
+  .portal summary { cursor: pointer; font-weight: 700; }
+  .portal details[open] summary { margin-bottom: 1rem; }
+  .two { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
 </style>
