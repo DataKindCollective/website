@@ -24,9 +24,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Check types
+        run: npm run typecheck
       - name: Build site
         run: npm run build
       - name: Validate HTML and accessibility rules
         run: npm run lint:html
       - name: Check internal links
         run: npm run check:links
+      - name: Test the portal
+        run: npm run test:portal
