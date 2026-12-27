@@ -15,6 +15,9 @@ export const notices: Record<string, string> = {
   submitted: 'Your application is on its way to us. Thank you!',
   sent: 'Email sent.',
   uploaded: 'Document uploaded.',
+  nomail: "Saved, but we couldn't send the email. Please contact them yourself.",
+  unteamed: 'Saved. They were also taken off teams with a high school student.',
+  deleted: 'Their information is deleted.',
   signedout: 'You are signed out.',
 };
 

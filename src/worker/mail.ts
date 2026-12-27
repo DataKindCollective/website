@@ -9,7 +9,8 @@ export interface Message { to: string; subject: string; lines: string[]; button?
 
 /**
  * Sends one email. Returns false if it could not be sent, so pages can say so.
- * Limits stop the portal from being used to flood someone's inbox.
+ * Limits stop the portal from being used to flood someone's inbox. Pass 'system' as the ip for
+ * notices we send ourselves: those only count towards the daily total.
  */
 export async function sendMail(env: Env, db: Db, ip: string, m: Message): Promise<boolean> {
   const recipient = await hash(m.to);
@@ -19,11 +20,11 @@ export async function sendMail(env: Env, db: Db, ip: string, m: Message): Promis
   const count = (where: string, value: string) =>
     db.one<{ n: number }>(`SELECT count(*) n FROM mail_log WHERE ${where} = ? AND sent_at > ?`, value, now - HOUR)!.n;
   const total = db.one<{ n: number }>('SELECT count(*) n FROM mail_log')!.n;
-  if (count('recipient', recipient) >= 6 || count('ip', from) >= 40 || total >= 500) {
+  if (total >= 500 || (ip !== 'system' && (count('recipient', recipient) >= 6 || count('ip', from) >= 40))) {
     console.warn('mail limit reached');
     return false;
   }
-  db.run('INSERT INTO mail_log VALUES (?,?,?)', recipient, from, now);
+  db.run('INSERT INTO mail_log VALUES (?,?,?)', ip === 'system' ? '' : recipient, from, now);
 
   const footer = m.footer ?? `Questions? Reply to this email or write to ${CONTACT}.`;
   const text = [...m.lines, ...(m.button ? [`${m.button.label}: ${m.button.url}`] : []), footer].join('\n\n');

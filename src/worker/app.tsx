@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { csrf } from 'hono/csrf';
 import { secureHeaders } from 'hono/secure-headers';
+import { admin } from './admin.tsx';
 import { auth, loadUser } from './auth.tsx';
 import type { Db } from './db.ts';
 import { CONTACT, isOpen } from './env.ts';
@@ -47,6 +48,7 @@ export function createApp(db?: Db) {
   });
 
   app.route('/portal', auth);
+  app.route('/portal/admin', admin);
   app.route('/portal/sign', signatures);
   app.route('/portal/apply', applications);
   app.route('/portal', home);
