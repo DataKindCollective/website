@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base title="Privacy notice" description="What DataKindCollective collects when you sign up, why, and who can see it.">
+  <section class="section">
+    <div class="container prose">
+      <h1>Privacy notice</h1>
+      <p class="lead">We collect only what we need to match people with projects and keep everyone safe. We never sell personal information.</p>
+      <p>Last updated December 27, 2026.</p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li><strong>Everyone:</strong> name, email, and what you tell us in your application.</li>
+        <li><strong>Students:</strong> date of birth, school, grade, skills and available hours. We also collect confirmation from your school, and signed consent from a parent or guardian if you are under 18.</li>
+        <li><strong>Mentors:</strong> company, role, experience and available hours. We record whether safety screening and training are complete, not the screening report.</li>
+        <li><strong>Nonprofits:</strong> organization details, EIN, and the name, title and phone number of the project stakeholder.</li>
+        <li><strong>Projects:</strong> team members, milestones and logged hours.</li>
+      </ul>
+
+      <h2>How we use it</h2>
+      <p>We review applications, match teams, run projects and send you emails about them. We check a nonprofit's EIN against public records through ProPublica's Nonprofit Explorer.</p>
+
+      <h2>Who can see it</h2>
+      <ul>
+        <li>{site.name} administrators can see applications and documents.</li>
+        <li>People on the same project see each other's first name, last initial and role. They don't see a student's age, school or email here.</li>
+        <li>Our website and database run on Cloudflare, which stores the data for us.</li>
+      </ul>
+
+      <h2>How long we keep it</h2>
+      <p>We delete an uploaded school document once we have checked it. We keep other records while your account is active, and longer only where the law requires it.</p>
+
+      <h2>Children</h2>
+      <p>You must be at least 13 to sign up. If we learn that a child under 13 has signed up, we delete their information.</p>
+
+      <h2>Your choices</h2>
+      <p>To see, correct or delete your information, or to withdraw a parent's consent, email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+
+      <h2>Cookies</h2>
+      <p>We set one cookie, only when you sign in, to keep you signed in.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .prose { max-width: 46rem; }
+  .prose h2 { font-size: 1.6rem; margin-top: 2rem; }
+</style>

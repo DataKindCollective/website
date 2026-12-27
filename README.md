@@ -8,6 +8,7 @@ data, technology and AI.
 
 - [Astro](https://astro.build): static site, no server to maintain
 - Hosting: Cloudflare Workers static assets (free), configured in `wrangler.jsonc`, with a preview URL for every pull request
+- Portal (`/portal/`): sign-in, onboarding, projects and dashboards, run by a Cloudflare Worker (see [`docs/portal.md`](./docs/portal.md))
 - Forms: Google Apps Script → Google Sheets (see [`apps-script/`](./apps-script))
 - CI: GitHub Actions builds the site, validates HTML and accessibility rules, and checks links
 
