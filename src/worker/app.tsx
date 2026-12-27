@@ -6,6 +6,7 @@ import { auth, loadUser } from './auth.tsx';
 import type { Db } from './db.ts';
 import { CONTACT, isOpen } from './env.ts';
 import { home } from './home.tsx';
+import { applications } from './applications.tsx';
 import { page, type App } from './ui.tsx';
 
 export function createApp(db?: Db) {
@@ -45,6 +46,7 @@ export function createApp(db?: Db) {
   });
 
   app.route('/portal', auth);
+  app.route('/portal/apply', applications);
   app.route('/portal', home);
 
   app.notFound((c) => page(c, { title: 'Page not found', status: 404 }, <><h1>Page not found</h1><p><a href="/portal/">Go to your dashboard</a></p></>));

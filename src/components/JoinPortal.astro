@@ -1,0 +1,16 @@
+---
+// Sends someone from a public page into the portal's onboarding.
+interface Props { as: 'student' | 'mentor' | 'nonprofit'; button: string; steps: string[] }
+const { as, button, steps } = Astro.props;
+---
+<div class="join">
+  <slot />
+  <ol class="join__steps">{steps.map((s) => <li>{s}</li>)}</ol>
+  <p><a class="btn btn--accent" href={`/portal/start?as=${as}`}>{button}</a></p>
+  <p>Already started? <a href="/portal/signin">Sign in</a></p>
+</div>
+<style>
+  .join { max-width: 46rem; }
+  .join__steps { padding-left: 1.4rem; display: grid; gap: 0.5rem; margin: 0 0 1.75rem; }
+  .join__steps li::marker { font-weight: 800; }
+</style>
