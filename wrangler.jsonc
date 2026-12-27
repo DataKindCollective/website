@@ -17,9 +17,8 @@
   // Never remove or rename this class: that can delete everyone's data.
   "durable_objects": { "bindings": [{ "name": "PORTAL", "class_name": "PortalStore" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PortalStore"] }],
-  // Outgoing email (sign-in links and notices). Needs the domain set up under Email Sending.
-  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["hello@datakindcollective.com"] }],
-  // ADMIN_EMAILS is a secret set in the Cloudflare dashboard. The portal stays closed until it exists.
+  // ADMIN_EMAILS and GMAIL_APP_PASSWORD are secrets set in the Cloudflare dashboard. The portal stays
+  // closed until both exist. See docs/portal.md.
   "observability": { "enabled": true },
   // Lets Cloudflare build a preview for every pull request (`wrangler preview`). Empty on purpose:
   // previews get no database and no email, so the portal shows as closed there.

@@ -7,7 +7,7 @@ before(async () => { s = await start(); });
 after(() => s.stop());
 
 test('the portal stays closed until an admin is set, and without a database', async () => {
-  for (const options of [{ admin: '' }, { database: false }]) {
+  for (const options of [{ admin: '' }, { database: false }, { password: '' }]) {
     const closed = await start(options);
     try {
       const go = closed.visitor();
