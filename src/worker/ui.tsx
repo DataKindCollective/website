@@ -18,6 +18,8 @@ export const notices: Record<string, string> = {
   nomail: "Saved, but we couldn't send the email. Please contact them yourself.",
   unteamed: 'Saved. They were also taken off teams with a high school student.',
   deleted: 'Their information is deleted.',
+  logged: 'Hours logged. Thank you!',
+  requested: 'Your request is with us. We will be in touch.',
   signedout: 'You are signed out.',
 };
 
