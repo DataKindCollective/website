@@ -1,5 +1,6 @@
 import { type Db } from './db.ts';
 import { CONTACT, ORG, type Env } from './env.ts';
+import { sendSmtp, type SmtpError } from './smtp.ts';
 import { hash } from './util.ts';
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -33,11 +34,16 @@ ${m.lines.map((l) => `<p>${esc(l)}</p>`).join('\n')}
 ${m.button ? `<p><a href="${esc(m.button.url)}" style="display:inline-block;background:#9d00ff;color:#fff;padding:12px 22px;border-radius:99px;text-decoration:none;font-weight:600">${esc(m.button.label)}</a></p><p style="font-size:14px;color:#555">Or copy this link: ${esc(m.button.url)}</p>` : ''}
 <p style="font-size:14px;color:#555">${esc(footer)}</p><p style="font-size:14px;color:#555">${ORG}</p></div>`;
   try {
-    await env.EMAIL!.send({ to: m.to, from: { email: CONTACT, name: ORG }, subject: m.subject.replace(/\s+/g, ' '), html, text });
+    const login = {
+      server: env.SMTP_SERVER ?? 'smtp.gmail.com:465',
+      user: env.GMAIL_USER?.trim() || CONTACT,
+      password: env.GMAIL_APP_PASSWORD!.replace(/\s/g, ''), // Google shows it in groups of four
+    };
+    await sendSmtp(login, { to: m.to, from: { email: CONTACT, name: ORG }, subject: m.subject.replace(/\s+/g, ' '), html, text });
     return true;
   } catch (e) {
     // Log the reason only: addresses stay out of the logs.
-    console.error('mail failed', (e as { code?: string }).code ?? (e as Error).name);
+    console.error('mail failed', (e as SmtpError).code ?? (e as Error).name);
     return false;
   }
 }

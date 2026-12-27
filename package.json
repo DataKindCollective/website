@@ -17,7 +17,7 @@
     "deploy": "npm run build && wrangler deploy",
     "typecheck": "tsc -p tsconfig.json",
     "test:portal": "node --test test/*.test.mjs",
-    "dev:portal": "npm run build && wrangler dev"
+    "dev:portal": "npm run build && node test/fake-mail.mjs"
   },
   "dependencies": {
     "astro": "^7.5.2",

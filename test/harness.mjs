@@ -2,22 +2,18 @@
 import { readFile } from 'node:fs/promises';
 import { build } from 'esbuild';
 import { HtmlValidate } from 'html-validate';
+import { fakeMail, PASSWORD } from './fake-mail.mjs';
 import { convertV4MiniflareOptions, Miniflare } from 'miniflare';
 
 export const ADMIN = 'admin@example.org';
 const ORIGIN = 'https://portal.test';
-const mailer = `import { WorkerEntrypoint } from 'cloudflare:workers';
-let box = [];
-export default class extends WorkerEntrypoint {
-  async send(m) { if (m.to.startsWith('bounce')) throw Object.assign(new Error('no'), { code: 'E_DELIVERY_FAILED' }); box.push(m); }
-  async fetch() { return Response.json(box); }
-}`;
 const assets = (files) => `const files = ${JSON.stringify(files)};
 export default { fetch(r) { const f = files[new URL(r.url).pathname]; return new Response(f ?? 'asset', { status: f ? 200 : 404 }); } };`;
 
 const htmlValidate = new HtmlValidate({ ...JSON.parse(await readFile('.htmlvalidate.json', 'utf8')), root: true });
 
-export async function start({ admin = ADMIN, database = true, registry = {} } = {}) {
+export async function start({ admin = ADMIN, database = true, registry = {}, password = PASSWORD } = {}) {
+  const mail = await fakeMail();
   const out = await build({ entryPoints: ['src/worker/index.ts'], bundle: true, write: false, format: 'esm', external: ['cloudflare:*'], tsconfig: 'tsconfig.json', logLevel: 'error' });
   const shells = {};
   for (const t of ['light', 'dark', 'lavender']) shells[`/portal-shell/${t}/`] = await readFile(`dist/portal-shell/${t}/index.html`, 'utf8');
@@ -26,20 +22,18 @@ export async function start({ admin = ADMIN, database = true, registry = {} } = 
     workers: [
       {
         ...base, name: 'site', script: out.outputFiles[0].text,
-        bindings: admin ? { ADMIN_EMAILS: admin } : {},
-        serviceBindings: { EMAIL: 'mailer', ASSETS: 'assets' },
+        bindings: { SMTP_SERVER: mail.address, ...(admin && { ADMIN_EMAILS: admin }), ...(password && { GMAIL_APP_PASSWORD: password }) },
+        serviceBindings: { ASSETS: 'assets' },
         durableObjects: database ? { PORTAL: { className: 'PortalStore', useSQLite: true } } : {},
         outboundService: (request) => {
           const ein = new URL(request.url).pathname.match(/(\d+)\.json$/)?.[1];
           return registry[ein] ? Response.json({ organization: registry[ein] }) : new Response('{}', { status: 404 });
         },
       },
-      { ...base, name: 'mailer', script: mailer },
       { ...base, name: 'assets', script: assets(shells) },
     ],
   }));
-  const mailWorker = await mf.getWorker('mailer');
-  const mails = async (to) => (await (await mailWorker.fetch('http://mail/')).json()).filter((m) => !to || m.to === to);
+  const mails = async (to) => mail.box.filter((m) => !to || m.to === to);
 
   /** A browser-like visitor: keeps cookies, follows redirects, and checks every page's HTML. */
   function visitor() {
@@ -82,5 +76,5 @@ export async function start({ admin = ADMIN, database = true, registry = {} } = 
     if (done.status !== 200) throw new Error(`sign-in failed: ${done.text}`);
     return go;
   }
-  return { mf, visitor, signIn, mails, linkIn, stop: () => mf.dispose() };
+  return { mf, visitor, signIn, mails, linkIn, stop: async () => { await mf.dispose(); mail.stop(); } };
 }

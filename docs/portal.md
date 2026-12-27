@@ -4,15 +4,24 @@ Everything under `/portal/` is served by the Worker in `src/worker`. The rest of
 
 ## Turning it on
 
-The portal shows "Online sign-up opens soon" until these are done once in the Cloudflare dashboard:
+The portal shows "Online sign-up opens soon" until both secrets below exist. It sends email through the Google
+account behind hello@datakindcollective.com, so Cloudflare's free plan is enough.
 
-1. **Workers paid plan.** The free plan only sends email to addresses you have verified, so students and
-   nonprofits would never get their sign-in links. See [pricing](https://developers.cloudflare.com/email-service/platform/pricing/).
-2. **Email sending.** Compute → Email Service → Email Sending → Onboard Domain → `datakindcollective.com`.
-3. **Admin list.** Workers & Pages → `datakindcollective-website` → Settings → Variables and Secrets → add a
-   **secret** named `ADMIN_EMAILS` with the admins' email addresses, separated by commas. This opens the portal.
+1. **App password.** Sign in to that Google account, turn on 2-Step Verification, then create an app password at
+   [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords).
+2. **Secrets.** In Cloudflare: Workers & Pages → `datakindcollective-website` → Settings → Variables and Secrets. Add
+   each one as a **secret**:
+   - `GMAIL_APP_PASSWORD`: the app password.
+   - `ADMIN_EMAILS`: the admins' email addresses, separated by commas.
+   - `GMAIL_USER`: only if hello@ is an alias of another account. The address of that account.
+3. **Email records.** Set up SPF, DKIM and DMARC for the domain so emails don't land in spam:
+   [SPF](https://support.google.com/a/answer/33786), [DKIM](https://support.google.com/a/answer/174124).
 
 To close the portal again, delete the `ADMIN_EMAILS` secret. No data is lost.
+
+If emails stop, look for `mail failed` in the Worker's logs. Code 535 means Google refused the app password: changing
+the Google account's password cancels it, so create a new one. The portal sends at most 500 emails a day, which stays
+under Google's limit.
 
 ## From application to finished project
 
@@ -40,7 +49,7 @@ npm run dev:portal     # needs a .dev.vars file with ADMIN_EMAILS=you@example.or
 npm run test:portal    # end-to-end tests against the real Worker runtime
 ```
 
-Local emails aren't sent. Wrangler prints where it saved each one, so you can open the sign-in link.
+Local emails aren't sent. They are printed in the terminal, so you can open the sign-in link.
 
 ## Privacy rules for contributors
 
