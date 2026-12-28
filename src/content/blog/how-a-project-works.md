@@ -12,7 +12,7 @@ It might be a messy spreadsheet, a report for funders or a task that eats up hou
 
 ## We build a team
 
-Every project needs at least one volunteer and one mentor before it starts. Volunteers and mentors apply too, and we review each application. Our volunteers are students, people early in their careers and people returning to work after a break. Students confirm which school they attend, and anyone under 18 also needs a parent's or guardian's consent. Everyone else joins us for a short call. Mentors, and adult volunteers who aren't in school, complete a background check and child-safety training before they work with anyone who is in high school or under 18.
+Every project needs at least one volunteer and one mentor before it starts. Volunteers and mentors apply too, and we review each application. Our volunteers are students, people early in their careers and people returning to work after a break. Students confirm which school they attend, and anyone under 18 also needs a parent's or guardian's consent. Everyone else joins us for a short call. Mentors, and adult volunteers who aren't students, complete a background check and child-safety training before they work with anyone who is in high school or under 18.
 
 ## The team does the work
 

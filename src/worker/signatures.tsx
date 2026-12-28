@@ -84,7 +84,7 @@ function form(c: Ctx, { sig, student, profile }: NonNullable<Awaited<ReturnType<
   return page(c, { title: isParent ? 'Parent or guardian permission' : 'School confirmation', error, status: error ? 422 : 200 }, <>
     <h1>{isParent ? 'Parent or guardian permission' : 'School confirmation'}</h1>
     <p class="lead">For {student.name}, {isParent ? 'who wants' : 'a student who wants'} to volunteer with {ORG}.</p>
-    {isParent && <p>Volunteers work in small teams on projects such as websites and dashboards for nonprofits. An adult mentor guides each team. Mentors, and adult volunteers who aren't in school, must pass a background check and child-safety training before joining a team with someone in high school or under 18. Read our <a href="/privacy/">privacy notice</a>.</p>}
+    {isParent && <p>Volunteers work in small teams on projects such as websites and dashboards for nonprofits. An adult mentor guides each team. Mentors, and adult volunteers who aren't students, must pass a background check and child-safety training before joining a team with someone in high school or under 18. Read our <a href="/privacy/">privacy notice</a>.</p>}
     <form class="panel stack" method="post">
       <h2>What you're signing</h2>
       <ul>{statementFor(sig.kind, student.name, profile).map((l) => <li>{l}</li>)}</ul>

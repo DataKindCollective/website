@@ -16,6 +16,6 @@ export const projectTypes = [
 /** What describes a volunteer best. See levelOf in student-rules.ts. */
 export const grades = [
   ['hs9', 'High school: 9th grade'], ['hs10', 'High school: 10th grade'], ['hs11', 'High school: 11th grade'], ['hs12', 'High school: 12th grade'],
-  ['c1', 'College: 1st year'], ['c2', 'College: 2nd year'], ['c3', 'College: 3rd year'], ['c4', 'College: 4th year or above'], ['grad', 'Graduate student'],
-  ['early', 'Not in school: early in my career'], ['returning', 'Not in school: returning to work after a break'], ['changing', 'Not in school: changing careers or building new skills'],
+  ['c1', 'College or university: 1st year'], ['c2', 'College or university: 2nd year'], ['c3', 'College or university: 3rd year'], ['c4', 'College or university: 4th year or above'], ['grad', 'Graduate student'],
+  ['early', 'Not a student: early in my career'], ['returning', 'Not a student: returning to work after a break'], ['changing', 'Not a student: changing careers or building new skills'],
 ] as const;

@@ -21,7 +21,7 @@ function progress(db: Db, user: User) {
   const ready = Boolean(profile && (!school || ok(checks.school)) && (!minor || ok(checks.parent)));
   const steps: Step[] = [
     { id: 'profile', title: 'About you', state: profile ? 'done' : 'todo', text: 'Your background, skills and hours.' },
-    ...(school ? [{ id: 'school', title: 'School form', state: checkState(checks.school), text: !profile ? 'Only if you are in school.' : profile.level === 'college' ? 'Proof that you are enrolled.' : 'Your school confirms you are enrolled and approves.' }] : []),
+    ...(school ? [{ id: 'school', title: 'School form', state: checkState(checks.school), text: !profile ? 'Only if you are a student.' : profile.level === 'college' ? 'Proof that you are enrolled.' : 'Your school confirms you are enrolled and approves.' }] : []),
     ...(profile && !minor ? [] : [{ id: 'parent', title: 'Parent consent', state: checkState(checks.parent), text: 'Only if you are under 18.' }]),
     { id: 'submit', title: 'Review', state: user.status === 'submitted' ? 'waiting' : 'todo', text: school ? 'We review your application, then match you with a team.' : 'We confirm who you are on a short call, then match you with a team.' },
   ];
@@ -83,8 +83,8 @@ export function applyPage(c: Ctx, { error, form, values = {} }: { error?: string
           <Field name="name" label="Your full name" required max={100} autocomplete="name" values={val} />
           <Field name="birth_date" label="Date of birth" type="date" required autocomplete="bday" values={val} hint="We use this to know if we need a parent's permission. Your team never sees it." />
           <Field name="grade" label="What describes you best?" type="select" required options={grades} values={val} />
-          <Field name="school" id="my-school" label="School" values={val} hint="Required if you are in high school or college." />
-          <Field name="linkedin" label="LinkedIn profile" type="url" max={300} values={val} hint="If you're not in school, this helps us confirm who you are. Paste the full link, starting with https://." />
+          <Field name="school" id="my-school" label="School" values={val} hint="Required if you are in high school, college or university." />
+          <Field name="linkedin" label="LinkedIn profile" type="url" max={300} values={val} hint="If you're not a student, this helps us confirm who you are. Paste the full link, starting with https://." />
           <Field name="skills" label="Skills and tools you know" type="textarea" rows={3} max={1000} values={val} hint="For example: Excel, Python, web design, Claude. It's fine to say you're just starting out." />
           <Field name="causes" label="Causes you care about" type="textarea" rows={2} max={1000} values={val} />
           <Field name="hours_per_week" label="Hours per week you can give" type="number" required min={1} max={40} values={val} />
@@ -97,7 +97,7 @@ export function applyPage(c: Ctx, { error, form, values = {} }: { error?: string
       <h2>School form</h2>
       {profile ? proof('school', 'School contact', profile.level === 'high_school'
         ? 'Give us a counselor or teacher at your school. We email them a short form to confirm that you are enrolled and that the school approves of you volunteering. Use their school email address.'
-        : 'Give us an advisor, professor or registrar at your college. We email them a short form to confirm that you are enrolled. Use their college email address.') : <p>Only needed if you are in high school or college. Save your profile first.</p>}
+        : 'Give us an advisor, professor or registrar at your college or university. We email them a short form to confirm that you are enrolled. Use their school email address.') : <p>Only needed if you are in high school, college or university. Save your profile first.</p>}
     </section>}
 
     {!school && <section class="panel" id="screening">

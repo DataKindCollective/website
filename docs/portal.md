@@ -41,8 +41,8 @@ share of time used by more than 25 points. The dashboard numbers are worked out 
 
 ## Who can volunteer
 
-- **In high school or college:** the school confirms enrollment. Under 18 also needs a parent's or guardian's consent.
-- **Not in school** (early career, returning to work, changing careers): 18 or over. An admin confirms their identity and
+- **In high school, college or university:** the school confirms enrollment. Under 18 also needs a parent's or guardian's consent.
+- **Not a student** (early career, returning to work, changing careers): 18 or over. An admin confirms their identity and
   holds a short call. They can't join a team with someone in high school or under 18 until their background check and
   child-safety training are confirmed.
 
