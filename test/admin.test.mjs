@@ -10,7 +10,7 @@ after(() => s.stop());
 
 test('only admins can open the admin pages', async () => {
   const kid = await s.signIn('nosy@example.org', 'student');
-  for (const path of ['applications', 'projects', 'people/1', 'documents/1', 'projects/1']) {
+  for (const path of ['', 'activity', 'applications', 'projects', 'people/1', 'documents/1', 'projects/1']) {
     assert.equal((await kid(`/portal/admin/${path}`)).status, 404, path);
     assert.match((await s.visitor()(`/portal/admin/${path}`)).text, /Email me a link/, path);
   }
@@ -119,4 +119,18 @@ test('a person can be deleted, with or without project history', async () => {
   assert.doesNotMatch(left.text, /Vic|vicexample/);
   assert.match((await del(n.id)).text, /Finish or decline their open projects/);
   assert.match((await vet.go('/portal/')).text, /Email me a link/, 'signed out');
+});
+
+test('every listed admin lands on the admin page and sees people, projects and activity', async () => {
+  const many = await start({ admin: 'one@example.org, Two@example.org,three@example.org' });
+  try {
+    for (const email of ['one@example.org', 'two@example.org', 'three@example.org']) {
+      const go = await many.signIn(email);
+      const home = await go('/portal/');
+      assert.equal(home.path, '/portal/admin');
+      assert.match(home.text, /Admin Applications People Projects Activity/);
+      for (const path of ['applications?show=all', 'projects', 'activity']) assert.equal((await go(`/portal/admin/${path}`)).status, 200, path);
+    }
+  } finally { await many.stop(); }
+  assert.match((await j.admin('/portal/admin/activity')).text, /admin@example\.org/);
 });

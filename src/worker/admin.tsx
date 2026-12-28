@@ -218,6 +218,26 @@ admin.get('/documents/:id', (c) => {
   return c.body(new Blob(found.parts).stream() as ReadableStream, 200, { 'Content-Type': found.doc.mime, 'Content-Disposition': `attachment; filename="${found.doc.filename}"` });
 });
 
+// ---- Activity: who did what, newest first
+
+admin.get('/activity', (c) => {
+  const db = c.get('db');
+  const rows = db.all<{ at: number; actor: string; action: string; target: string }>('SELECT at, actor, action, target FROM audit_log ORDER BY at DESC, rowid DESC LIMIT 200');
+  const link = (target: string) => {
+    const [kind, id] = target.split(' ');
+    const name = kind === 'user' ? person(db, id)?.name : kind === 'project' ? project(db, id)?.title : undefined;
+    return name ? <a href={`/portal/admin/${kind === 'user' ? 'people' : 'projects'}/${id}`}>{name}</a> : target;
+  };
+  return page(c, { title: 'Activity' }, <>
+    <h1>Activity</h1>
+    <p>The latest 200 recorded actions.</p>
+    {rows.length ? <div class="scroll"><table>
+      <thead><tr><th scope="col">Date</th><th scope="col">Who</th><th scope="col">Action</th><th scope="col">About</th></tr></thead>
+      <tbody>{rows.map((r) => <tr><td>{showDate(today(r.at))}</td><td>{r.actor}</td><td>{r.action}</td><td>{link(r.target)}</td></tr>)}</tbody>
+    </table></div> : <p class="note">Nothing recorded yet.</p>}
+  </>);
+});
+
 // ---- Projects and matching
 
 const project = (db: Db, id: unknown) => db.one<Project & { legal_name: string }>('SELECT p.*, o.legal_name FROM projects p JOIN organizations o ON o.id = p.org_id WHERE p.id = ?', Number(id) || 0);

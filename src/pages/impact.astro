@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base title="Impact" description="How DataKindCollective measures the difference students and mentors make for nonprofits.">
+  <PageHero eyebrow="Impact" title='Work that nonprofits <span class="highlight">actually use</span>'>
+    <p>Our projects should give nonprofits more time for their mission, and give students real experience. Here is how we hold ourselves to that.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>What we measure</h2></div>
+      <div class="columns">
+        <div>
+          <h3>Projects accepted</h3>
+          <p>A project counts as finished only once it has been through review with the nonprofit.</p>
+        </div>
+        <div>
+          <h3>Hours given</h3>
+          <p>Students and mentors log the time they give to each project.</p>
+        </div>
+        <div>
+          <h3>Milestones met</h3>
+          <p>Every team works to a plan, so we can see early when a project needs more help.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <h2>Results and stories</h2>
+      <p>We'll share results here as projects finish. To see what goes into each one, read <a href="/blog/how-a-project-works/">how a project works</a>.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

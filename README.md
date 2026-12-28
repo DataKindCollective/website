@@ -19,6 +19,8 @@ data, technology and AI.
 | Student volunteers | `/students/` |
 | Corporate mentors | `/mentors/` |
 | Nonprofits: request help | `/nonprofits/` |
+| Impact | `/impact/` |
+| Blog | `/blog/` |
 | About | `/about/` |
 
 ## Quick start
