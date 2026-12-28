@@ -1,7 +1,7 @@
 # DataKindCollective website
 
 Public website for **Data Kind Collective**, a 501(c)(3) nonprofit (EIN 33-1406124) that connects
-high school and college students, guided by industry mentors, with nonprofits that need help with
+volunteers (students, early-career professionals and people returning to work), guided by industry mentors, with nonprofits that need help with
 data, technology and AI.
 
 ## Stack
@@ -16,7 +16,7 @@ data, technology and AI.
 | Page | Path |
 | --- | --- |
 | Home and mission | `/` |
-| Student volunteers | `/students/` |
+| Volunteers | `/volunteers/` (`/students/` redirects here) |
 | Corporate mentors | `/mentors/` |
 | Nonprofits: request help | `/nonprofits/` |
 | Impact | `/impact/` |

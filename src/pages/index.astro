@@ -7,14 +7,14 @@ import CtaBand from '../components/CtaBand.astro';
   <section class="hero">
     <div class="container hero__inner">
       <div>
-      <p class="hero__eyebrow">Nonprofit tech help, powered by students</p>
-      <h1>Students putting data, technology and AI to work <span class="highlight">for good.</span></h1>
+      <p class="hero__eyebrow">Nonprofit tech help, powered by volunteers</p>
+      <h1>Volunteers putting data, technology and AI to work <span class="highlight">for good.</span></h1>
       <p class="hero__lead">
-        We pair high school and college students, guided by industry mentors, with nonprofits in the
-        San Francisco Bay Area and beyond that need help with data, technology and AI.
+        We pair volunteers, from students to people returning to work, with nonprofits in the
+        San Francisco Bay Area and beyond that need help with data, technology and AI. Industry mentors guide every team.
       </p>
       <div class="hero__actions">
-        <a class="btn btn--accent" href="/students/">Volunteer as a student</a>
+        <a class="btn btn--accent" href="/volunteers/">Become a volunteer</a>
         <a class="btn btn--outline" href="/nonprofits/">Request help for your nonprofit</a>
       </div>
       <ul class="facts" aria-label="Quick facts">
@@ -42,9 +42,9 @@ import CtaBand from '../components/CtaBand.astro';
         </div>
         <div class="card icon-card">
           <img class="doodle" src="/brand/doodles/02-students-graduation-cap.svg" alt="" width="64" height="64" />
-          <h3>Students take it on</h3>
-          <p>Small teams of high school and college students scope the problem and build a practical solution, gaining real-world experience along the way.</p>
-          <a class="btn btn--outline" href="/students/">Join as a student</a>
+          <h3>Volunteers take it on</h3>
+          <p>Small teams of students, early-career professionals and people returning to work scope the problem and build a practical solution, gaining real-world experience along the way.</p>
+          <a class="btn btn--outline" href="/volunteers/">Join as a volunteer</a>
         </div>
         <div class="card icon-card">
           <img class="doodle" src="/brand/doodles/03-mentors-lightbulb-of-ideas.svg" alt="" width="64" height="64" />
@@ -68,6 +68,11 @@ import CtaBand from '../components/CtaBand.astro';
         <li><h3>Automation</h3><p>Cut down repetitive tasks like data entry, sign-up follow-ups and monthly reports.</p></li>
         <li><h3>Responsible AI</h3><p>Find safe, low-cost ways to use AI tools for writing, research and service delivery, with guidance on privacy.</p></li>
       </ol>
+      <div class="research">
+        <h3>We take on research too</h3>
+        <p>Some questions are bigger than one organization. Alongside projects for individual nonprofits, our teams take on research projects that use data and AI to help nonprofits working in the Bay Area.</p>
+        <a href="/nonprofits/#request">Suggest a research question</a>
+      </div>
     </div>
   </section>
 
@@ -91,5 +96,6 @@ import CtaBand from '../components/CtaBand.astro';
   .hero h1 { max-width: 18ch; }
   .hero__eyebrow { display: inline-block; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: var(--text-eyebrow); border: 1.5px solid var(--color-text); border-radius: var(--radius-pill); padding: 0.3rem 0.8rem; }
   .hero__lead { font-size: 1.25rem; color: var(--color-text-muted); max-width: 40rem; }
+  .research { max-width: 46rem; margin-top: 3rem; }
   .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 </style>

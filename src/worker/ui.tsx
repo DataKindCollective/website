@@ -16,7 +16,7 @@ export const notices: Record<string, string> = {
   sent: 'Email sent.',
   uploaded: 'Document uploaded.',
   nomail: "Saved, but we couldn't send the email. Please contact them yourself.",
-  unteamed: 'Saved. They were also taken off teams with a high school student.',
+  unteamed: 'Saved. They were also taken off teams with someone in high school or under 18.',
   deleted: 'Their information is deleted.',
   logged: 'Hours logged. Thank you!',
   requested: 'Your request is with us. We will be in touch.',

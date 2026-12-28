@@ -21,6 +21,8 @@ export const ageOn = (birth: string, on = today()) => {
 export const isEmail = (s: string) => s.length <= 254 && /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/i.test(s);
 export const isHttpUrl = (s: string) => { try { return /^https?:$/.test(new URL(s).protocol); } catch { return false; } };
 
+export const isLinkedIn = (s: string) => isHttpUrl(s) && /(^|\.)linkedin\.com$/.test(new URL(s).hostname);
+
 /** Reads trimmed text fields from a form, with a length cap. */
 export const reader = (body: Record<string, unknown>) => (name: string, max = 200) => {
   const v = body[name];

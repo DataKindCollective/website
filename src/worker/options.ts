@@ -11,9 +11,11 @@ export const orgSizes = [
 ] as const;
 export const projectTypes = [
   ['website', 'Website'], ['crm', 'CRM (donors, members or clients)'], ['marketing', 'Marketing'], ['service', 'Customer service'],
-  ['finance', 'Finance'], ['analytics', 'Data, dashboards or analytics'], ['automation', 'Automation or AI'], ['other', 'Something else'],
+  ['finance', 'Finance'], ['analytics', 'Data, dashboards or analytics'], ['automation', 'Automation or AI'], ['research', 'Research using data or AI'], ['other', 'Something else'],
 ] as const;
+/** What describes a volunteer best. See levelOf in student-rules.ts. */
 export const grades = [
   ['hs9', 'High school: 9th grade'], ['hs10', 'High school: 10th grade'], ['hs11', 'High school: 11th grade'], ['hs12', 'High school: 12th grade'],
   ['c1', 'College: 1st year'], ['c2', 'College: 2nd year'], ['c3', 'College: 3rd year'], ['c4', 'College: 4th year or above'], ['grad', 'Graduate student'],
+  ['early', 'Not in school: early in my career'], ['returning', 'Not in school: returning to work after a break'], ['changing', 'Not in school: changing careers or building new skills'],
 ] as const;

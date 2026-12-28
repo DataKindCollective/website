@@ -1,11 +1,11 @@
 # Contributing
 
-Thanks for helping DataKindCollective! Student volunteers and mentors are welcome to contribute.
+Thanks for helping DataKindCollective! Volunteers and mentors are welcome to contribute.
 
 ## Workflow
 
 1. Open or pick an issue describing the change.
-2. Create a branch from `main` (e.g. `content/update-students-page`).
+2. Create a branch from `main` (e.g. `content/update-volunteers-page`).
 3. Make your change and run `npm test` locally.
 4. Open a pull request. Automated checks run, and a preview link is posted.
 5. A code owner reviews and approves. Only then can it merge, and merging deploys to the live site.

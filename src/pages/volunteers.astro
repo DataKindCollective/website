@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import JoinPortal from '../components/JoinPortal.astro';
+---
+<Base theme="lavender" title="Become a volunteer" description="Students, early-career professionals and people returning to work: use your data, tech and AI skills to help nonprofits, with guidance from industry mentors.">
+  <PageHero eyebrow="For volunteers" title='Use your skills to <span class="highlight">help</span> nonprofits do more'>
+    <p>Whether you're in school, starting your career or coming back to work, you can sharpen your skills on real assignments for real organizations, with an industry mentor in your corner.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Who our volunteers are</h2>
+        <p class="lead">You don't need to be an expert. Curiosity and follow-through matter more than experience.</p>
+      </div>
+      <div class="columns">
+        <div>
+          <h3>Students</h3>
+          <p>You're in high school, college or graduate school, in any major, and want to use what you're learning on something real.</p>
+        </div>
+        <div>
+          <h3>Early in your career</h3>
+          <p>You've recently graduated, are in your first few jobs or are changing fields, and want hands-on work to build your experience.</p>
+        </div>
+        <div>
+          <h3>Returning to work</h3>
+          <p>You're coming back after a career break and want current assignments to refresh your skills. We especially encourage women returning to work to apply.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="requirements">
+    <div class="container">
+      <div class="section-head"><h2>What you need to volunteer</h2></div>
+      <div class="columns">
+        <div>
+          <h3>Everyone</h3>
+          <ul class="list-check">
+            <li>A few hours a week during a project</li>
+            <li>An interest in data, technology, AI, design or project management</li>
+            <li>Any skills you have, such as spreadsheets, Python, SQL, dashboards or web. Beginners are welcome</li>
+          </ul>
+        </div>
+        <div>
+          <h3>If you're in school</h3>
+          <ul class="list-check">
+            <li>At least 13 years old</li>
+            <li>Confirmation from your school that you're enrolled</li>
+            <li>In high school: your school's approval to volunteer</li>
+            <li>Under 18: a parent's or guardian's permission</li>
+          </ul>
+        </div>
+        <div>
+          <h3>If you're not in school</h3>
+          <ul class="list-check">
+            <li>At least 18 years old</li>
+            <li>A short call so we can confirm who you are</li>
+            <li>A background check and child-safety training, only before you join a team with someone in high school or under 18</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container columns">
+      <div>
+        <h2>What you'll work on</h2>
+        <p><strong>Nonprofit projects.</strong> Solve one organization's problem, such as messy records, a dashboard for funders or a task worth automating.</p>
+        <p><strong>Research projects.</strong> Use data and AI to study questions that help nonprofits working in the Bay Area.</p>
+      </div>
+      <div>
+        <h2>What you'll get</h2>
+        <ul class="list-check">
+          <li>Hands-on experience with real data and real stakeholders</li>
+          <li>Guidance and feedback from professionals working in tech</li>
+          <li>Recent work you can talk about in applications and interviews</li>
+          <li>Teammates who care about using technology for good</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="apply">
+    <div class="container">
+      <h2>Sign up as a volunteer</h2>
+      <JoinPortal as="student" button="Create an account" steps={['Tell us about your background, skills and available hours', "If you're in school, we email the forms to your school, and to a parent or guardian if you're under 18", "If you're not in school, we set up a short call", 'We review your application and match you with a team']}>
+        <p>It takes about ten minutes.</p>
+      </JoinPortal>
+    </div>
+  </section>
+</Base>

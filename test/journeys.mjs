@@ -1,5 +1,5 @@
 // Shortcuts that take people through onboarding, so tests can start from an approved team.
-import { mentor, org, pdf, person, project, teen, adult } from './samples.mjs';
+import { mentor, org, pdf, person, project, teen, adult, career } from './samples.mjs';
 import { ADMIN } from './harness.mjs';
 
 export async function journeys(s) {
@@ -16,12 +16,12 @@ export async function journeys(s) {
     const email = `${name.toLowerCase().replace(/\W/g, '')}@example.org`;
     const go = await s.signIn(email, 'student');
     await go(`${base}/student/profile`, { form: { ...sample, name } });
-    await go(`${base}/student/school/upload`, { form: { file: pdf() } });
+    if (sample !== career) await go(`${base}/student/school/upload`, { form: { file: pdf() } });
     if (sample === teen) await go(`${base}/student/parent/upload`, { form: { file: pdf('consent.pdf') } });
     await go(`${base}/student/submit`, { form: {} });
     const id = await idOf(name);
     if (approve) {
-      await check(id, 'school');
+      for (const kind of sample === career ? ['identity', 'call'] : ['school']) await check(id, kind);
       if (sample === teen) await check(id, 'parent');
       await decide(id, 'approved');
     }

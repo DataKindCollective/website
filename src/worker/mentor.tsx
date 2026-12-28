@@ -4,7 +4,7 @@ import { only } from './auth.tsx';
 import { canEdit, getChecks } from './checks.ts';
 import type { Db, User } from './db.ts';
 import { Check, Field, page, Submit, type App, type Ctx, type Values } from './ui.tsx';
-import { isHttpUrl, reader } from './util.ts';
+import { isLinkedIn, reader } from './util.ts';
 
 export interface MentorProfile {
   user_id: number; company: string; job_title: string; expertise: string; linkedin: string; hours_per_month: number; capacity: number;
@@ -12,18 +12,18 @@ export interface MentorProfile {
 }
 export const mentorProfile = (db: Db, userId: number) => db.one<MentorProfile>('SELECT * FROM mentor_profiles WHERE user_id = ?', userId);
 
-/** Background check and training both confirmed: may join teams with high school students. */
+/** Background check and training both confirmed: may join teams with someone in high school or under 18. */
 export const isScreened = (db: Db, userId: number) => {
   const checks = getChecks(db, userId);
   return checks.background?.status === 'passed' && checks.training?.status === 'passed';
 };
 
 export const conduct = [
-  'I keep messages with students in the shared project channels, never in private chats or on personal social media.',
-  'I never meet a student who is under 18 alone, online or in person.',
-  'I treat everyone with respect. Harassment, discrimination and romantic contact with students are never allowed.',
+  'I keep messages with volunteers in the shared project channels, never in private chats or on personal social media.',
+  'I never meet a volunteer who is under 18 alone, online or in person.',
+  'I treat everyone with respect. Harassment, discrimination and romantic contact with volunteers are never allowed.',
   "I protect the nonprofit's private data and use it only for the project.",
-  "I tell DataKindCollective right away if I'm worried about a student's safety.",
+  "I tell DataKindCollective right away if I'm worried about a volunteer's safety.",
 ];
 
 function progress(db: Db, user: User) {
@@ -31,9 +31,9 @@ function progress(db: Db, user: User) {
   const agreed = Boolean(profile?.conduct_agreed_at);
   const steps: Step[] = [
     { id: 'profile', title: 'About you', state: profile ? 'done' : 'todo', text: 'Your work, expertise and hours.' },
-    { id: 'conduct', title: 'Code of conduct', state: agreed ? 'done' : 'todo', text: 'How we keep students safe.' },
+    { id: 'conduct', title: 'Code of conduct', state: agreed ? 'done' : 'todo', text: 'How we keep volunteers safe.' },
     { id: 'submit', title: 'Review and call', state: user.status === 'approved' ? 'done' : user.status === 'submitted' ? 'waiting' : 'todo', text: 'We confirm who you are on a short call.' },
-    { id: 'screening', title: 'Safety screening', state: isScreened(db, user.id) ? 'done' : 'waiting', text: 'Needed before you join a team with a high school student.' },
+    { id: 'screening', title: 'Safety screening', state: isScreened(db, user.id) ? 'done' : 'waiting', text: 'Needed before you join a team with someone in high school or under 18.' },
   ];
   return { profile, agreed, steps, ready: Boolean(profile && agreed) };
 }
@@ -80,7 +80,7 @@ export function applyPage(c: Ctx, { error, values }: { error?: string; values?: 
 
     <section class="panel" id="screening">
       <h2>Safety screening</h2>
-      <p>Before you join a team with a high school student, you need a background check and training on recognizing and reporting child abuse. We'll email you how to do both. You can work with college teams in the meantime.</p>
+      <p>Before you join a team with someone in high school or under 18, you need a background check and training on recognizing and reporting child abuse. We'll email you how to do both. You can work with adult teams in the meantime.</p>
     </section>
     {open && <SubmitPanel user={user} ready={ready}><p>We'll look at your profile, then set up a short call.</p></SubmitPanel>}
   </>);
@@ -100,7 +100,7 @@ mentor.post('/profile', async (c) => {
   };
   const inRange = (n: number, max: number) => Number.isInteger(n) && n >= 1 && n <= max;
   const error = !name || !row.company || !row.job_title || !row.expertise ? 'Please fill in every required field.'
-    : !isHttpUrl(row.linkedin) || !/(^|\.)linkedin\.com$/.test(new URL(row.linkedin).hostname) ? 'Please paste the full link to your LinkedIn profile.'
+    : !isLinkedIn(row.linkedin) ? 'Please paste the full link to your LinkedIn profile.'
     : !inRange(row.hours_per_month, 80) ? 'Please enter between 1 and 80 hours per month.'
     : !inRange(row.capacity, 10) ? 'Please enter between 1 and 10 projects.' : '';
   if (error) return applyPage(c, { error, values: body });

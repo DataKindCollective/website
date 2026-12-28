@@ -39,6 +39,15 @@ because sign-in is by emailed link.
 A project shows as "Falling behind" when a milestone is overdue, or when the share of milestones done trails the
 share of time used by more than 25 points. The dashboard numbers are worked out in `src/worker/analytics.ts`.
 
+## Who can volunteer
+
+- **In high school or college:** the school confirms enrollment. Under 18 also needs a parent's or guardian's consent.
+- **Not in school** (early career, returning to work, changing careers): 18 or over. An admin confirms their identity and
+  holds a short call. They can't join a team with someone in high school or under 18 until their background check and
+  child-safety training are confirmed.
+
+In the code and database, the role `student` means any volunteer. The rules are in `student-rules.ts` and `matching.ts`.
+
 ## How data is stored
 
 One SQLite database inside one Durable Object (`PortalStore`). Cloudflare creates it on the first deploy.
@@ -60,4 +69,4 @@ Local emails aren't sent. They are printed in the terminal, so you can open the 
 ## Privacy rules for contributors
 
 - Never commit real names, emails or applications, and never log them.
-- Team pages show first name and last initial only. Student ages, schools and emails are for admins.
+- Team pages show first name and last initial only. Volunteers' ages, schools and emails are for admins.

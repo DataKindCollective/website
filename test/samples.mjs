@@ -6,5 +6,6 @@ export { day };
 const year = new Date().getFullYear();
 export const teen = { name: 'Riley Example', birth_date: `${year - 16}-01-01`, school: 'Example High School', grade: 'hs11', skills: 'Python', causes: 'Food security', hours_per_week: '5' };
 export const adult = { ...teen, name: 'Avery Example', birth_date: `${year - 21}-01-01`, school: 'Example College', grade: 'c3' };
+export const career = { ...teen, name: 'Robin Example', birth_date: `${year - 38}-01-01`, school: '', grade: 'returning', linkedin: 'https://www.linkedin.com/in/example' };
 export const pdf = (name = 'letter.pdf', size = 2000) => new File([Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(size, 65)])], name);
 export const mentor = { name: 'Morgan Example', company: 'Example Co', job_title: 'Data engineer', expertise: 'Pipelines and dashboards', linkedin: 'https://www.linkedin.com/in/example', hours_per_month: '6', capacity: '2', company_program: 'yes' };

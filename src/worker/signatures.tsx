@@ -29,7 +29,7 @@ export function statementFor(kind: SignKind, name: string, profile: StudentProfi
   }
   return [
     `I am the parent or legal guardian of ${name}.`,
-    `I give permission for ${name} to volunteer with ${ORG} on technology projects for nonprofits, working with other students and adult mentors, mostly online.`,
+    `I give permission for ${name} to volunteer with ${ORG} on technology projects for nonprofits, working with other volunteers, some of them adults, and adult mentors, mostly online.`,
     `I agree to ${ORG} collecting and using ${name}'s information as described in its privacy notice.`,
     `I understand that I can withdraw this permission at any time by writing to ${CONTACT}.`,
   ];
@@ -46,8 +46,8 @@ export async function requestSignature(c: Ctx, student: User, kind: SignKind, co
     lines: [
       `Hello ${contactName},`,
       isParent
-        ? `${student.name} has applied to volunteer with ${ORG}, a 501(c)(3) nonprofit that connects students with nonprofits that need help with technology. Because they are under 18, we need permission from a parent or guardian.`
-        : `${student.name} has applied to volunteer with ${ORG}, a 501(c)(3) nonprofit that connects students with nonprofits that need help with technology. They gave your name as their school contact.`,
+        ? `${student.name} has applied to volunteer with ${ORG}, a 501(c)(3) nonprofit that connects volunteers with nonprofits that need help with technology. Because they are under 18, we need permission from a parent or guardian.`
+        : `${student.name} has applied to volunteer with ${ORG}, a 501(c)(3) nonprofit that connects volunteers with nonprofits that need help with technology. They gave your name as their school contact.`,
       `It takes about two minutes. The link works for ${DAYS} days.`,
     ],
     button: { label: isParent ? 'Read and sign' : 'Confirm this student', url: new URL(`/portal/sign/${token}`, c.req.url).href },
@@ -73,18 +73,18 @@ async function load(c: Ctx) {
   return { db, sig, student, profile };
 }
 const gone = (c: Ctx) => page(c, { title: 'Link not working', status: 410 }, <>
-  <h1>This link no longer works</h1><p>It may have expired, or been replaced by a newer one. Please ask the student to send it again.</p>
+  <h1>This link no longer works</h1><p>It may have expired, or been replaced by a newer one. Please ask the volunteer to send it again.</p>
 </>);
 const finished = (c: Ctx, signed: boolean) => page(c, { title: 'Thank you' }, signed
   ? <><h1>Thank you</h1><p class="lead">Your answer is recorded. There's nothing else you need to do.</p></>
-  : <><h1>Thank you for telling us</h1><p class="lead">We've recorded that you did not confirm this. The student can't join a project.</p></>);
+  : <><h1>Thank you for telling us</h1><p class="lead">We've recorded that you did not confirm this. The volunteer can't join a project.</p></>);
 
 function form(c: Ctx, { sig, student, profile }: NonNullable<Awaited<ReturnType<typeof load>>>, error?: string, values: Values = { signed_name: sig.contact_name }) {
   const isParent = sig.kind === 'parent';
   return page(c, { title: isParent ? 'Parent or guardian permission' : 'School confirmation', error, status: error ? 422 : 200 }, <>
     <h1>{isParent ? 'Parent or guardian permission' : 'School confirmation'}</h1>
     <p class="lead">For {student.name}, {isParent ? 'who wants' : 'a student who wants'} to volunteer with {ORG}.</p>
-    {isParent && <p>Students work in small teams on projects such as websites and dashboards for nonprofits. An adult mentor guides each team. Mentors must pass a background check and child-safety training before joining a team with a high school student. Read our <a href="/privacy/">privacy notice</a>.</p>}
+    {isParent && <p>Volunteers work in small teams on projects such as websites and dashboards for nonprofits. An adult mentor guides each team. Mentors, and adult volunteers who aren't in school, must pass a background check and child-safety training before joining a team with someone in high school or under 18. Read our <a href="/privacy/">privacy notice</a>.</p>}
     <form class="panel stack" method="post">
       <h2>What you're signing</h2>
       <ul>{statementFor(sig.kind, student.name, profile).map((l) => <li>{l}</li>)}</ul>

@@ -160,4 +160,23 @@ export const migrations: string[] = [
     id INTEGER PRIMARY KEY, at INTEGER NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL, target TEXT NOT NULL
   );
   `,
+  // Volunteers who aren't in school: a third level, and an optional LinkedIn profile. SQLite can't change a CHECK,
+  // so the table is copied. "Student" in table and role names means any volunteer.
+  `
+  CREATE TABLE volunteer_profiles_new (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    birth_date TEXT NOT NULL,
+    level TEXT NOT NULL CHECK (level IN ('high_school','college','not_in_school')),
+    grade TEXT NOT NULL,
+    school TEXT NOT NULL,
+    skills TEXT NOT NULL DEFAULT '',
+    causes TEXT NOT NULL DEFAULT '',
+    hours_per_week INTEGER NOT NULL,
+    linkedin TEXT NOT NULL DEFAULT ''
+  );
+  INSERT INTO volunteer_profiles_new (user_id, birth_date, level, grade, school, skills, causes, hours_per_week)
+    SELECT user_id, birth_date, level, grade, school, skills, causes, hours_per_week FROM student_profiles;
+  DROP TABLE student_profiles;
+  ALTER TABLE volunteer_profiles_new RENAME TO student_profiles;
+  `,
 ];
