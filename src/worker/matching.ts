@@ -3,7 +3,7 @@ import { getChecks } from './checks.ts';
 import type { Db, User } from './db.ts';
 import { isScreened, mentorProfile } from './mentor.tsx';
 import type { Project } from './projects.tsx';
-import { isMinor, needsScreenedMentor, studentProfile } from './student-rules.ts';
+import { inSchool, isMinor, needsScreenedMentor, studentProfile } from './student-rules.ts';
 
 export interface Member { id: number; user_id: number; role: 'volunteer' | 'mentor'; status: string; exception_reason: string; name: string; email: string }
 export const team = (db: Db, projectId: number, status = 'active') =>
@@ -15,6 +15,13 @@ export const activeProjects = (db: Db, userId: number) =>
   db.one<{ n: number }>("SELECT count(*) n FROM project_members WHERE user_id = ? AND status = 'active'", userId)!.n;
 
 const isProtected = (db: Db, userId: number) => { const p = studentProfile(db, userId); return Boolean(p && needsScreenedMentor(p)); };
+
+/** Mentors, and adult volunteers who aren't in school, are screened before joining a team with someone protected. */
+const mustBeScreened = (db: Db, userId: number, role: string) => {
+  const p = role === 'mentor' ? undefined : studentProfile(db, userId);
+  return role === 'mentor' || Boolean(p && !inSchool(p));
+};
+const unsafeFor = (db: Db, userId: number, role: string) => mustBeScreened(db, userId, role) && !isScreened(db, userId);
 
 /** What still has to happen before someone can be approved. */
 export function approvalBlockers(db: Db, user: User): string[] {
@@ -28,27 +35,28 @@ export function approvalBlockers(db: Db, user: User): string[] {
   }
   const profile = studentProfile(db, user.id);
   if (!profile) return ['Wait for their profile'];
+  if (!inSchool(profile)) return [...need('identity', 'Confirm their identity'), ...need('call', 'Hold a short call')];
   return [...need('school', 'Confirm the school form'), ...(isMinor(profile) ? need('parent', 'Confirm the parent consent') : [])];
 }
 
 /** Why this person can't join, or '' if they can. */
 export function joinProblem(db: Db, project: Project, user: User | undefined, exception: string): string {
-  if (!user || user.status !== 'approved' || (user.role !== 'student' && user.role !== 'mentor')) return 'Choose an approved student or mentor.';
+  if (!user || user.status !== 'approved' || (user.role !== 'student' && user.role !== 'mentor')) return 'Choose an approved volunteer or mentor.';
   if (project.status !== 'open' && project.status !== 'active') return 'Open the project for matching first.';
   const members = team(db, project.id);
   if (members.some((m) => m.user_id === user.id)) return `${user.name} is already on this project.`;
   const busy = activeProjects(db, user.id);
   if (user.role === 'student') {
-    if (approvalBlockers(db, user).length) return `${user.name} is missing a school form or parent consent.`;
+    if (approvalBlockers(db, user).length) return `${user.name} is missing a check. Finish it on their page first.`;
     if (busy && !exception) return `${user.name} is already on a project. Volunteers work on one at a time, so add a reason to make an exception.`;
-    const unscreened = isProtected(db, user.id) ? members.filter((m) => m.role === 'mentor' && !isScreened(db, m.user_id)) : [];
+    const unscreened = isProtected(db, user.id) ? members.filter((m) => unsafeFor(db, m.user_id, m.role)) : [];
     if (unscreened.length) return `${user.name} is in high school or under 18. Finish safety screening for ${unscreened.map((m) => m.name).join(', ')} first.`;
   } else {
     const capacity = mentorProfile(db, user.id)?.capacity ?? 1;
     if (busy >= capacity && !exception) return `${user.name} offered to take ${capacity} at once and is already there. Add a reason to make an exception.`;
-    if (!isScreened(db, user.id) && members.some((m) => m.role === 'volunteer' && isProtected(db, m.user_id))) {
-      return `This team has a student in high school or under 18. Finish safety screening for ${user.name} first.`;
-    }
+  }
+  if (unsafeFor(db, user.id, user.role) && members.some((m) => m.role === 'volunteer' && isProtected(db, m.user_id))) {
+    return `This team has someone in high school or under 18. Finish safety screening for ${user.name} first.`;
   }
   return '';
 }
@@ -59,10 +67,10 @@ export const addMember = (db: Db, project: Project, user: User, exception: strin
     exception_reason: activeProjects(db, user.id) ? exception : '',
   });
 
-/** Takes a mentor who is no longer screened off every team that has a protected student. */
-export function removeFromProtectedTeams(db: Db, mentorId: number): number {
-  const seats = db.all<{ id: number; project_id: number }>("SELECT id, project_id FROM project_members WHERE user_id = ? AND role = 'mentor' AND status = 'active'", mentorId)
-    .filter((seat) => team(db, seat.project_id).some((m) => m.role === 'volunteer' && isProtected(db, m.user_id)));
+/** Takes someone who is no longer screened off every team that has someone else who is protected. */
+export function removeFromProtectedTeams(db: Db, userId: number): number {
+  const seats = db.all<{ id: number; project_id: number }>("SELECT id, project_id FROM project_members WHERE user_id = ? AND status = 'active'", userId)
+    .filter((seat) => team(db, seat.project_id).some((m) => m.user_id !== userId && m.role === 'volunteer' && isProtected(db, m.user_id)));
   for (const seat of seats) db.run("UPDATE project_members SET status = 'removed' WHERE id = ?", seat.id);
   return seats.length;
 }

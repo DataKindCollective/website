@@ -1,1 +1,3 @@
 /admin /portal/admin 302
+/students /volunteers/ 301
+/students/ /volunteers/ 301

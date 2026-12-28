@@ -6,7 +6,7 @@ interface Props {
 }
 const {
   title = 'Ready to make an impact?',
-  text = 'Join as a student or mentor, or tell us what your nonprofit needs. It only takes a few minutes.',
+  text = 'Join as a volunteer or mentor, or tell us what your nonprofit needs. It only takes a few minutes.',
 } = Astro.props;
 ---
 <section class="section cta-section">
@@ -17,7 +17,7 @@ const {
         <p>{text}</p>
       </div>
       <div class="cta-band__actions">
-        <a class="btn btn--accent" href="/students/">Volunteer</a>
+        <a class="btn btn--accent" href="/volunteers/">Volunteer</a>
         <a class="btn btn--outline" href="/nonprofits/">Request help</a>
       </div>
     </div>

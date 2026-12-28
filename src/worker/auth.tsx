@@ -19,8 +19,8 @@ export async function loadUser(c: Ctx) {
 
 export const joinable: Record<string, { title: string; lead: string }> = {
   nonprofit: { title: 'Get help for your nonprofit', lead: 'Create an account to tell us about your organization and the project you need help with.' },
-  student: { title: 'Volunteer as a student', lead: 'Create an account to tell us about your skills and join a project team.' },
-  mentor: { title: 'Become a mentor', lead: 'Create an account to share your expertise with student teams.' },
+  student: { title: 'Become a volunteer', lead: 'Create an account to tell us about your skills and join a project team.' },
+  mentor: { title: 'Become a mentor', lead: 'Create an account to share your expertise with volunteer teams.' },
 };
 
 export const auth = new Hono<App>({ strict: false });

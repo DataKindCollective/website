@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import JoinPortal from '../components/JoinPortal.astro';
 ---
-<Base title="Request help for your nonprofit" description="Nonprofits: get free help with data, technology and AI from mentored student teams.">
+<Base title="Request help for your nonprofit" description="Nonprofits: get free help with data, technology and AI from mentored volunteer teams.">
   <PageHero eyebrow="For nonprofits" title='<span class="highlight">Get help</span> with data, technology and AI'>
-    <p>Tell us what's slowing you down. Our mentored student teams help nonprofits in the Bay Area and beyond work smarter, <span class="fact">at no cost</span>.</p>
+    <p>Tell us what's slowing you down. Our mentored volunteer teams help nonprofits in the Bay Area and beyond work smarter, <span class="fact">at no cost</span>.</p>
   </PageHero>
 
   <section class="section">
@@ -14,13 +14,27 @@ import JoinPortal from '../components/JoinPortal.astro';
       <ol class="steps">
         <li><h3>Tell us about your need</h3><p>Create an account and describe it in your own words. No technical knowledge needed.</p></li>
         <li><h3>We scope it together</h3><p>We'll set up a call to understand the problem and agree on a realistic, useful project.</p></li>
-        <li><h3>A student team builds it</h3><p>Students do the work with a mentor's guidance and keep you updated along the way.</p></li>
+        <li><h3>A volunteer team builds it</h3><p>Volunteers do the work with a mentor's guidance and keep you updated along the way.</p></li>
         <li><h3>You keep using it</h3><p>We hand over the solution with simple instructions so your team can keep it running.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="section section--soft" id="request">
+  <section class="section section--soft">
+    <div class="container columns">
+      <div>
+        <h2>Projects for your nonprofit</h2>
+        <p>A team works on one need you have, such as cleaning up donor records, building a dashboard or automating a monthly report.</p>
+      </div>
+      <div>
+        <h2>Research projects</h2>
+        <p>We also take on research that uses data and AI to help nonprofits in any field, anywhere in the United States, such as mapping where a service is needed most or testing how well an AI tool handles a common task.</p>
+        <p>Have a question worth studying? Create an account and choose "Research using data or AI" as the project type.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="request">
     <div class="container">
       <h2>Request help</h2>
       <JoinPortal as="nonprofit" button="Create an account" steps={['Tell us about your organization and your role there', 'Describe the project you need help with', 'We check your details in public nonprofit records', 'We agree the scope together on a short call']}>

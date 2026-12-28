@@ -81,7 +81,7 @@ function mentorHome(c: Ctx, user: User) {
   return page(c, { title: 'Dashboard' }, <>
     <h1>Hello, {first(user)}</h1>
     {!now.length && <p class="note">{past.length ? 'Thank you for your work!' : "You're approved."} We're looking for a team that needs your expertise, and we'll email you when we find one.</p>}
-    {!isScreened(db, user.id) && <p class="note">You can join college teams now. Finish your background check and child-safety training to work with high school students too.</p>}
+    {!isScreened(db, user.id) && <p class="note">You can join adult teams now. Finish your background check and child-safety training to work with volunteers in high school or under 18 too.</p>}
     <Tiles items={[
       ['Your projects', `${now.length} of ${profile.capacity}`, 'You offered'], ['Volunteers you guide', String(volunteers)],
       ['Your hours this month', showHours(hoursTotal(db, 'user_id = ? AND work_date >= ?', user.id, monthStart())), `You offered ${profile.hours_per_month}`],
@@ -160,7 +160,7 @@ function adminHome(c: Ctx) {
       <section class="panel"><WeeklyChart title="Hours each week, all projects" weeks={weeklyHours(db)} /></section>
       <section class="panel"><h2>People</h2><div class="scroll"><table>
         <thead><tr><th scope="col">Group</th><th scope="col">Applying</th><th scope="col">To review</th><th scope="col">Approved</th></tr></thead>
-        <tbody>{[['nonprofit', 'Nonprofits'], ['student', 'Students'], ['mentor', 'Mentors']].map(([role, text]) => <tr><th scope="row">{text}</th><td>{count(role, 'draft', 'needs_info')}</td><td>{count(role, 'submitted')}</td><td>{count(role, 'approved')}</td></tr>)}</tbody>
+        <tbody>{[['nonprofit', 'Nonprofits'], ['student', 'Volunteers'], ['mentor', 'Mentors']].map(([role, text]) => <tr><th scope="row">{text}</th><td>{count(role, 'draft', 'needs_info')}</td><td>{count(role, 'submitted')}</td><td>{count(role, 'approved')}</td></tr>)}</tbody>
       </table></div></section>
     </div>
   </>);

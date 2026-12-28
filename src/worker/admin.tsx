@@ -10,26 +10,32 @@ import { orgOf } from './nonprofit.tsx';
 import { grades, label, orgSizes, orgTypes, projectTypes } from './options.ts';
 import { ProjectFields, readProject, saveProject, type Project } from './projects.tsx';
 import { latestSignature } from './signatures.tsx';
-import { isMinor, needsScreenedMentor, studentProfile } from './student-rules.ts';
+import { inSchool, isMinor, needsScreenedMentor, studentProfile } from './student-rules.ts';
 import { Check, Field, page, Submit, type App, type Ctx, type Values } from './ui.tsx';
 import { ageOn, isHttpUrl, reader, showDate, today } from './util.ts';
 
 export const admin = new Hono<App>({ strict: false });
 admin.use(only('admin'));
 
-const roleName = { student: 'Student', mentor: 'Mentor', nonprofit: 'Nonprofit', admin: 'Admin' };
+const roleName = { student: 'Volunteer', mentor: 'Mentor', nonprofit: 'Nonprofit', admin: 'Admin' };
 export const statusName = { draft: 'Not sent yet', submitted: 'To review', needs_info: 'Waiting for them', approved: 'Approved', declined: 'Declined' };
 const checkText: Record<CheckKind, { title: string; help: string }> = {
   kyb: { title: 'Organization is genuine', help: 'Compare the IRS record with what they told us, and check that their state lets them operate.' },
   stakeholder: { title: 'Stakeholder works there', help: 'Check their email matches the website, or call the published phone number.' },
   call: { title: 'Call completed', help: 'Hold the call and agree the next steps.' },
   school: { title: 'School form', help: 'Check that the signer has a real school email address, or read the uploaded document. Confirming deletes the uploaded document.' },
-  parent: { title: 'Parent consent', help: 'Check that the signer looks like a parent or guardian, not the student.' },
-  identity: { title: 'Identity', help: 'Compare their LinkedIn profile with their work email.' },
+  parent: { title: 'Parent consent', help: 'Check that the signer looks like a parent or guardian, not the volunteer.' },
+  identity: { title: 'Identity', help: 'Compare their LinkedIn profile with their email and what they told us. If they have no profile, confirm it on the call.' },
   background: { title: 'Background check', help: 'Record only the result. Keep the report itself out of the portal.' },
   training: { title: 'Child-safety training', help: 'Ask for their certificate from the mandated reporter training.' },
 };
 const checksFor: Record<string, CheckKind[]> = { nonprofit: ['kyb', 'stakeholder', 'call'], student: ['school', 'parent'], mentor: ['identity', 'call', 'background', 'training'] };
+
+const kindsFor = (db: Db, user: User): CheckKind[] => {
+  const p = user.role === 'student' ? studentProfile(db, user.id) : undefined;
+  if (!p) return checksFor[user.role];
+  return inSchool(p) ? (isMinor(p) ? ['school', 'parent'] : ['school']) : ['identity', 'call', 'background', 'training'];
+};
 
 const notify = (c: Ctx, to: string, m: Omit<Message, 'to'>) => sendMail(c.env, c.get('db'), 'system', { to, ...m });
 const portalLink = (c: Ctx, path = '/portal/') => new URL(path, c.req.url).href;
@@ -67,7 +73,7 @@ function personPage(c: Ctx, user: User, error?: string) {
   const student = user.role === 'student' ? studentProfile(db, user.id) : undefined;
   const mentor = user.role === 'mentor' ? mentorProfile(db, user.id) : undefined;
   const docs = documentsOf(db, user.id);
-  const kinds = checksFor[user.role].filter((k) => k !== 'parent' || (student && isMinor(student)));
+  const kinds = kindsFor(db, user);
   const projects = db.all<Project>(user.role === 'nonprofit' ? 'SELECT * FROM projects WHERE stakeholder_id = ?'
     : "SELECT p.* FROM projects p JOIN project_members m ON m.project_id = p.id WHERE m.user_id = ? AND m.status != 'removed'", user.id);
 
@@ -77,11 +83,11 @@ function personPage(c: Ctx, user: User, error?: string) {
     <Facts rows={[
       ['Email', user.email],
       ...(org ? [['Organization', org.legal_name], ['Type', label(orgTypes, org.org_type)], ['EIN', org.ein], ['Location', `${org.city}, ${org.state}`], ['Size', label(orgSizes, org.size)], ['Role there', org.title], ['Phone', org.phone], ['Mission', org.mission]] as [string, unknown][] : []),
-      ...(student ? [['Age', ageOn(student.birth_date)], ['School', student.school], ['Grade', label(grades, student.grade)], ['Hours a week', student.hours_per_week], ['Skills', student.skills], ['Causes', student.causes]] as [string, unknown][] : []),
-      ...(mentor ? [['Company', mentor.company], ['Job title', mentor.job_title], ['Expertise', mentor.expertise], ['Hours a month', mentor.hours_per_month], ['Projects at once', mentor.capacity], ['Company program', mentor.company_program ? 'Interested' : 'No'], ['Can join', isScreened(db, user.id) ? 'All teams' : 'College teams only']] as [string, unknown][] : []),
+      ...(student ? [['Age', ageOn(student.birth_date)], ['Background', label(grades, student.grade)], ...(inSchool(student) ? [['School', student.school]] : [['Can join', isScreened(db, user.id) ? 'All teams' : 'Adult teams only']]), ['Hours a week', student.hours_per_week], ['Skills', student.skills], ['Causes', student.causes]] as [string, unknown][] : []),
+      ...(mentor ? [['Company', mentor.company], ['Job title', mentor.job_title], ['Expertise', mentor.expertise], ['Hours a month', mentor.hours_per_month], ['Projects at once', mentor.capacity], ['Company program', mentor.company_program ? 'Interested' : 'No'], ['Can join', isScreened(db, user.id) ? 'All teams' : 'Adult teams only']] as [string, unknown][] : []),
     ]} />
     {org?.website && <p><a href={org.website} rel="noreferrer">Their website</a></p>}
-    {mentor?.linkedin && <p><a href={mentor.linkedin} rel="noreferrer">LinkedIn profile</a></p>}
+    {(mentor?.linkedin || student?.linkedin) && <p><a href={mentor?.linkedin || student?.linkedin} rel="noreferrer">LinkedIn profile</a></p>}
     {org?.exception_reason && <p class="note"><strong>Exception needed.</strong> {org.exception_reason}</p>}
     {projects.length > 0 && <><h2>Projects</h2><ul>{projects.map((p) => <li><a href={`/portal/admin/projects/${p.id}`}>{p.title}</a>, {projectStatus[p.status]}</li>)}</ul></>}
 
@@ -138,7 +144,7 @@ admin.post('/people/:id/check/:kind', async (c) => {
   const db = c.get('db'), me = c.get('user')!;
   const user = person(db, c.req.param('id'));
   const kind = c.req.param('kind') as CheckKind;
-  if (!user || !checksFor[user.role].includes(kind)) return c.notFound();
+  if (!user || !kindsFor(db, user).includes(kind)) return c.notFound();
   const get = reader(await c.req.parseBody());
   const result = get('result'), note = get('note', 500);
   if (result !== 'passed' && result !== 'failed') return personPage(c, user, 'Choose a result.');
@@ -268,10 +274,10 @@ function projectPage(c: Ctx, p: Project & { legal_name: string }, error?: string
     const busy = activeProjects(db, u.id);
     if (u.role === 'mentor') {
       const m = mentorProfile(db, u.id)!;
-      return `${u.name}: ${m.expertise.slice(0, 60)} (${busy} of ${m.capacity} projects${isScreened(db, u.id) ? '' : ', college teams only'})`;
+      return `${u.name}: ${m.expertise.slice(0, 60)} (${busy} of ${m.capacity} projects${isScreened(db, u.id) ? '' : ', adult teams only'})`;
     }
     const s = studentProfile(db, u.id)!;
-    return `${u.name}: ${s.skills.slice(0, 60) || 'no skills listed'} (${s.hours_per_week} hours a week${needsScreenedMentor(s) ? ', needs a screened mentor' : ''}${busy ? ', already on a project' : ''})`;
+    return `${u.name}: ${s.skills.slice(0, 60) || 'no skills listed'} (${s.hours_per_week} hours a week${needsScreenedMentor(s) ? ', needs a screened team' : !inSchool(s) && !isScreened(db, u.id) ? ', adult teams only' : ''}${busy ? ', already on a project' : ''})`;
   };
   const rank = (u: User) => activeProjects(db, u.id);
   const adder = (role: 'student' | 'mentor') => {
@@ -280,7 +286,7 @@ function projectPage(c: Ctx, p: Project & { legal_name: string }, error?: string
       <Field id={`add-${role}`} name="user_id" label={role === 'student' ? 'Add a volunteer' : 'Add a mentor'} type="select" required options={people.map((u) => [String(u.id), describe(u)] as const)} />
       <Field id={`reason-${role}`} name="exception" label="Reason for an exception" max={300} hint={role === 'student' ? 'Only if they are already on another project.' : 'Only if they are already on as many projects as they offered.'} />
       <Submit>Add to the team</Submit>
-    </form> : <p>No approved {role === 'student' ? 'students' : 'mentors'} to add.</p>;
+    </form> : <p>No approved {role === 'student' ? 'volunteers' : 'mentors'} to add.</p>;
   };
   const move = (to: string, text: string, quiet = false) => <button class={quiet ? 'btn btn--outline' : 'btn btn--accent'} name="to" value={to} type="submit">{text}</button>;
   const seats = { volunteer: members.filter((m) => m.role === 'volunteer').length, mentor: members.filter((m) => m.role === 'mentor').length };

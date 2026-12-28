@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { start } from './harness.mjs';
-import { adult, pdf, teen } from './samples.mjs';
+import { adult, career, pdf, teen } from './samples.mjs';
 
 let s;
 before(async () => { s = await start(); });
@@ -82,4 +82,17 @@ test('children under 13 are turned away and nothing is kept', async () => {
   assert.match((await go('/portal/')).text, /Email me a link/);
   await s.visitor()('/portal/signin', { form: { email: 'young@example.org' } });
   assert.equal((await s.mails('young@example.org')).length, 1, 'the account is gone');
+});
+
+test('someone returning to work needs no school form, and must be 18', async () => {
+  const go = await s.signIn('robin@example.org', 'student');
+  const year = new Date().getFullYear();
+  assert.match((await go(`${base}/profile`, { form: { ...career, birth_date: `${year - 16}-01-01` } })).text, /choose your school grade/);
+  assert.match((await go(`${base}/profile`, { form: { ...career, linkedin: 'https://notlinkedin.com/in/x' } })).text, /LinkedIn/);
+  assert.match((await go(`${base}/profile`, { form: { ...adult, school: '' } })).text, /enter your school/);
+  const saved = await go(`${base}/profile`, { form: career });
+  assert.doesNotMatch(saved.text, /School form|Parent consent/);
+  await go(`${base}/school/invite`, { form: { contact_name: 'X', contact_email: 'x@school.example.org' } });
+  assert.equal((await s.mails('x@school.example.org')).length, 0);
+  assert.match((await go(`${base}/submit`, { form: {} })).text, /on its way to us/);
 });

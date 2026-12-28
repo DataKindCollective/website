@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { start } from './harness.mjs';
 import { journeys } from './journeys.mjs';
-import { adult, project, teen } from './samples.mjs';
+import { adult, career, project, teen } from './samples.mjs';
 
 let s, j;
 before(async () => { s = await start({ registry: { 123456789: { name: 'SAMPLE FOOD BANK INC', city: 'Oakland', state: 'CA', subsection_code: 3 } } }); j = await journeys(s); });
@@ -100,7 +100,7 @@ test('matching follows the relationship rules', async () => {
 test('scope can be edited, and unapproved people cannot be added', async () => {
   const n = await j.nonprofit('Eve Example', 'Editable'), st = await j.student('Uma Example', adult, { approve: false });
   await j.move(n.projectId, 'open');
-  assert.match((await j.add(n.projectId, st)).text, /approved student or mentor/);
+  assert.match((await j.add(n.projectId, st)).text, /approved volunteer or mentor/);
   const edit = (form) => j.admin(`/portal/admin/projects/${n.projectId}/edit`, { form: { ...project, ...form } });
   assert.match((await edit({ title: 'New name', workspace_url: 'https://chat.example.org' })).text, /New name/);
   assert.match((await edit({ workspace_url: 'javascript:alert(1)' })).text, /starting with https/);
@@ -133,4 +133,22 @@ test('every listed admin lands on the admin page and sees people, projects and a
     }
   } finally { await many.stop(); }
   assert.match((await j.admin('/portal/admin/activity')).text, /admin@example\.org/);
+});
+
+test('volunteers who are not in school are checked, and kept apart from minors until screened', async () => {
+  const waiting = await j.student('Rae Example', career, { approve: false });
+  assert.match((await j.decide(waiting.id, 'approved')).text, /Confirm their identity/);
+  assert.equal((await j.check(waiting.id, 'school')).status, 404);
+
+  const a = await j.nonprofit('Ida Example', 'Team A'), b = await j.nonprofit('Ike Example', 'Team B');
+  await j.move(a.projectId, 'open'); await j.move(b.projectId, 'open');
+  const back = await j.student('Bea Example', career), kid = await j.student('Kai Example', teen), kid2 = await j.student('Kim Example', teen);
+  await j.add(a.projectId, kid);
+  assert.match((await j.add(a.projectId, back)).text, /Finish safety screening for Bea Example/, 'adult joining a teen');
+  await j.add(b.projectId, back);
+  assert.match((await j.add(b.projectId, kid2)).text, /Finish safety screening for Bea Example/, 'teen joining an adult');
+  await j.check(back.id, 'background'); await j.check(back.id, 'training');
+  assert.match((await j.add(b.projectId, kid2)).main, />Kim Example<\/a>/);
+  assert.match((await j.check(back.id, 'background', 'failed')).text, /taken off teams/);
+  assert.doesNotMatch((await j.admin(`/portal/admin/projects/${b.projectId}`)).main.match(/id="team"[\s\S]*?<\/table>/)[0], /Bea Example/);
 });
