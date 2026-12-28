@@ -146,8 +146,8 @@ function adminHome(c: Ctx) {
   ];
   const free = db.one<{ n: number }>("SELECT count(*) n FROM users u WHERE role = 'student' AND status = 'approved' AND NOT EXISTS (SELECT 1 FROM project_members m WHERE m.user_id = u.id AND m.status = 'active')")!.n;
   const current = by('active', 'review', 'open');
-  return page(c, { title: 'Dashboard' }, <>
-    <h1>Overview</h1>
+  return page(c, { title: 'Admin' }, <>
+    <h1>Admin</h1>
     <Tiles items={[
       ['To review', String(waiting), 'Applications'], ['Projects under way', String(by('active', 'review').length), `${by('completed').length} finished`],
       ['Volunteers free', String(free), 'Approved, not on a project'], ['Hours this month', showHours(hoursTotal(db, 'work_date >= ?', monthStart()))],
@@ -167,9 +167,10 @@ function adminHome(c: Ctx) {
 }
 
 export const home = new Hono<App>({ strict: false });
+home.get('/admin', only('admin'), adminHome);
 home.get('/', only(), (c) => {
   const user = c.get('user')!;
-  if (user.role === 'admin') return adminHome(c);
+  if (user.role === 'admin') return c.redirect('/portal/admin');
   if (user.status !== 'approved') return c.redirect('/portal/apply');
   return { student: studentHome, mentor: mentorHome, nonprofit: nonprofitHome }[user.role](c, user);
 });

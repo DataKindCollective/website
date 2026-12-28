@@ -15,6 +15,8 @@ export const site = {
     { href: '/students/', label: 'Students' },
     { href: '/mentors/', label: 'Mentors' },
     { href: '/nonprofits/', label: 'Nonprofits' },
+    { href: '/impact/', label: 'Impact' },
+    { href: '/blog/', label: 'Blog' },
     { href: '/about/', label: 'About' },
   ],
 };

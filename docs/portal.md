@@ -23,6 +23,12 @@ If emails stop, look for `mail failed` in the Worker's logs. Code 535 means Goog
 the Google account's password cancels it, so create a new one. The portal sends at most 500 emails a day, which stays
 under Google's limit.
 
+## The admin area
+
+Anyone listed in `ADMIN_EMAILS` signs in at `/portal/signin` and lands on **Admin** (`/portal/admin`, or `/admin` for
+short). It covers applications, people, projects and the activity log. Each address must be able to receive email,
+because sign-in is by emailed link.
+
 ## From application to finished project
 
 1. **Applications:** confirm each check, then approve, ask for more information or decline.

@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { postDate } from '../../post-date';
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<Base title="Blog" description="News and stories from DataKindCollective students, mentors and nonprofits.">
+  <PageHero eyebrow="Blog" title='Stories from the <span class="highlight">collective</span>'>
+    <p>News, project stories and lessons from our students, mentors and nonprofits.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container posts">
+      {posts.map((post) => (
+        <article>
+          <p class="eyebrow"><time datetime={post.data.date.toISOString().slice(0, 10)}>{postDate(post.data.date)}</time></p>
+          <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+          <p>{post.data.summary}</p>
+        </article>
+      ))}
+      {!posts.length && <p>Our first post is on its way.</p>}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .posts { display: grid; gap: 2.5rem; }
+  .posts article { max-width: 46rem; }
+  .posts article + article { border-top: 1px solid var(--color-border); padding-top: 2.5rem; }
+  .posts h2 { font-size: var(--text-h3); }
+  .posts article > :last-child { margin-bottom: 0; }
+</style>

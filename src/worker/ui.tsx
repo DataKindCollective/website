@@ -34,9 +34,13 @@ export async function page(c: Ctx, { title, role, error, status = 200 }: PageOpt
     <div class="container portal">
       {user && (
         <nav class="portal__nav" aria-label="Portal">
-          <a href="/portal/">Dashboard</a>
-          {user.role === 'admin' && <a href="/portal/admin/applications">Applications</a>}
-          {user.role === 'admin' && <a href="/portal/admin/projects">Projects</a>}
+          {user.role === 'admin' ? <>
+            <a href="/portal/admin">Admin</a>
+            <a href="/portal/admin/applications">Applications</a>
+            <a href="/portal/admin/applications?show=all">People</a>
+            <a href="/portal/admin/projects">Projects</a>
+            <a href="/portal/admin/activity">Activity</a>
+          </> : <a href="/portal/">Dashboard</a>}
           <span class="portal__who">{user.name || user.email}</span>
           <form method="post" action="/portal/signout"><button class="linkish" type="submit">Sign out</button></form>
         </nav>
