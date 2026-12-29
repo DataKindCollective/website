@@ -1,9 +1,9 @@
 ---
-title: "An Unexpected Tipping Point: The Genesis of DataKind Collective"
+title: "An Unexpected Tipping Point: The Genesis of DataKindCollective"
 summary: A volunteer project at Visa, a report in the wrong order, and a dinner table conversation that started it all.
 date: 2026-12-28
 author: Neelima Gaddam
-authorRole: Founder, DataKind Collective
+authorRole: Founder, DataKindCollective
 ---
 
 Writing checks and making contributions on matching days, when every dollar went twice as far, had always been gratifying. But there was something profoundly different about working alongside an organization committed to building a better community.
@@ -70,13 +70,13 @@ He wondered if he could earn those hours doing something he genuinely enjoyed. M
 
 He took the idea to his school, secured approval for skills-based volunteering to count toward their community service requirements, and together with his friends, went on to volunteer with several Bay Area nonprofits.
 
-That was the genesis of DataKind Collective.
+That was the genesis of DataKindCollective.
 
 ## A Different Way to Give
 
 It left me wondering what might be possible if more people could give through the things they loved doing, and nonprofits could access expertise that might otherwise be beyond their reach.
 
-That is the idea behind DataKind Collective.
+That is the idea behind DataKindCollective.
 
 We bring together three groups with something meaningful to offer one another.
 
@@ -99,4 +99,4 @@ If that sounds like something you would like to be part of, come join us.
 [Become a volunteer](/volunteers/) · [Become a mentor](/mentors/) · [Request help for your nonprofit](/nonprofits/)
 
 Neelima Gaddam\
-Founder, DataKind Collective
+Founder, DataKindCollective
