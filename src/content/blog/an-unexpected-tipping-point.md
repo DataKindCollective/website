@@ -6,6 +6,8 @@ author: Neelima Gaddam
 authorRole: Founder, DataKindCollective
 ---
 
+![A ranked list turned upside down, so the shortest bar moves from the bottom to the top.](/brand/blog/flipped-list.svg)
+
 Writing checks and making contributions on matching days, when every dollar went twice as far, had always been gratifying. But there was something profoundly different about working alongside an organization committed to building a better community.
 
 For me, that organization was Tipping Point, which works to address poverty in the Bay Area. I was at Visa at the time, and its skills-based volunteering program gave a team of us the opportunity to contribute our time and talents.
@@ -73,6 +75,8 @@ He took the idea to his school, secured approval for skills-based volunteering t
 That was the genesis of DataKindCollective.
 
 ## A Different Way to Give
+
+![Three puzzle pieces, with a laptop, a lightbulb and a house, meeting around a heart.](/brand/blog/puzzle-pieces.svg)
 
 It left me wondering what might be possible if more people could give through the things they loved doing, and nonprofits could access expertise that might otherwise be beyond their reach.
 
