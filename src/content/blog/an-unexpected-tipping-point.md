@@ -64,8 +64,6 @@ In giving, we truly received so much more.
 
 ## An Idea Finds Its Way Home
 
-![A dinner table set for two, with a speech bubble holding a chart and a heart.](/brand/blog/dinner-table.svg)
-
 Somewhere along the way, our work with Tipping Point found its way to our dinner table. The stories, the insights, and our excitement about the project had piqued my son’s interest.
 
 A freshman at a Catholic school at the time, he also had a rather practical reason to be interested in volunteering. He had community service hours to fulfill.
