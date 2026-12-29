@@ -15,6 +15,7 @@ const { Content } = await render(post);
       <p class="eyebrow"><time datetime={post.data.date.toISOString().slice(0, 10)}>{postDate(post.data.date)}</time></p>
       <h1>{post.data.title}</h1>
       <p class="lead">{post.data.summary}</p>
+      {post.data.author && <p class="byline"><strong>{post.data.author}</strong>{post.data.authorRole && <><br />{post.data.authorRole}</>}</p>}
       <Content />
       <p><a href="/blog/">All posts</a></p>
     </div>
@@ -23,5 +24,7 @@ const { Content } = await render(post);
 
 <style>
   .post > :global(*) { max-width: 46rem; }
+  .post :global(blockquote) { margin: 2rem 0; padding-left: 1.25rem; border-left: 4px solid var(--color-accent); font-size: var(--text-lead); font-weight: 700; }
+  .post :global(blockquote p) { margin: 0; }
   .post :global(h2) { font-size: var(--text-h3); margin-top: 2rem; }
 </style>

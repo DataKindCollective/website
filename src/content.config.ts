@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
-  schema: z.object({ title: z.string(), summary: z.string(), date: z.coerce.date(), draft: z.boolean().default(false) }),
+  schema: z.object({ title: z.string(), summary: z.string(), date: z.coerce.date(), author: z.string().optional(), authorRole: z.string().optional(), draft: z.boolean().default(false) }),
 });
 
 export const collections = { blog };
