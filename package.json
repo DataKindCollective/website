@@ -20,14 +20,14 @@
     "dev:portal": "npm run build && node test/fake-mail.mjs"
   },
   "dependencies": {
-    "astro": "^7.5.2",
+    "astro": "^7.5.4",
     "hono": "^5.0.6"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261223.1",
-    "html-validate": "^11.29.0",
+    "@cloudflare/workers-types": "^5.20261225.1",
+    "html-validate": "^11.30.0",
     "linkinator": "^8.1.0",
     "typescript": "^7.1.2",
-    "wrangler": "^4.176.0"
+    "wrangler": "^4.177.0"
   }
 }
